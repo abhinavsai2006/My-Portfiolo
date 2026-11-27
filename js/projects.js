@@ -1,703 +1,273 @@
 /* ==========================================================================
-   PROJECTS.JS — Automatic GitHub Repository Sync Engine
-   Fetches public repos from GitHub REST API, filters out forks,
-   provides search/filtering/sorting, and renders responsive cards.
-   Includes LocalStorage caching and static fallback data to withstand
-   GitHub API 403 Rate Limits and network outages.
+   PROJECTS.JS — GitHub Repository Catalog (ETag + 1hr TTL Cache + Fallback)
    ========================================================================== */
-
 (function () {
   'use strict';
 
-  const GITHUB_USERNAME = 'abhinavsai2006';
-  const API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`;
-  const CACHE_KEY = 'github_repos_cache';
+  var GITHUB_USERNAME = 'abhinavsai2006';
+  var API_URL = 'https://api.github.com/users/' + GITHUB_USERNAME + '/repos?sort=updated&per_page=100';
+  var CACHE_KEY = 'abhinav_github_repos_v3';
+  var CACHE_TTL_MS = 60 * 60 * 1000;
 
-  // Language color map matching GitHub's official colors
-  const LANG_COLORS = {
-    Python: '#3572A5',
-    JavaScript: '#f1e05a',
-    TypeScript: '#3178c6',
-    Java: '#b07219',
-    HTML: '#e34c26',
-    CSS: '#563d7c',
-    'C++': '#f34b7d',
-    C: '#555555',
-    'C#': '#178600',
-    Shell: '#89e051',
-    Jupyter: '#DA5B0B',
-    Default: '#C8A97E',
-  };
-
-  // Static Fallback Repositories for GitHub API Rate Limits (HTTP 403) or offline status
-  const FALLBACK_REPOS = [
-    {
-      name: 'INSURECORE',
-      description: 'AI-powered core insurance platform for modern policy management and automated claims processing.',
-      html_url: 'https://github.com/abhinavsai2006/INSURECORE',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'TypeScript',
-      updated_at: '2026-07-22T20:13:41Z',
-      topics: ['ai', 'insurance', 'typescript', 'fullstack'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'DeepCoalSeg',
-      description: 'Deep learning model for coal petrography image segmentation and microscopic feature analysis.',
-      html_url: 'https://github.com/abhinavsai2006/DeepCoalSeg',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'Python',
-      updated_at: '2026-07-25T19:16:06Z',
-      topics: ['deep-learning', 'computer-vision', 'python', 'segmentation'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'Syntactic-Intelligence',
-      description: 'Advanced NLP and syntactic structure analysis engine for automated code & text parsing.',
-      html_url: 'https://github.com/abhinavsai2006/Syntactic-Intelligence',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'Python',
-      updated_at: '2026-07-19T17:41:20Z',
-      topics: ['nlp', 'python', 'ai', 'machine-learning'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'AI-Code-reviewer',
-      description: 'AI-assisted automated code review application providing instant feedback and quality improvements.',
-      html_url: 'https://github.com/abhinavsai2006/AI-Code-reviewer',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'HTML',
-      updated_at: '2026-07-17T17:37:16Z',
-      topics: ['ai', 'code-review', 'javascript', 'developer-tools'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'SmartERP',
-      description: 'Smart Enterprise Resource Planning web application designed for resource management and analytics.',
-      html_url: 'https://github.com/abhinavsai2006/SmartERP',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'TypeScript',
-      updated_at: '2026-07-04T08:11:59Z',
-      topics: ['typescript', 'erp', 'web-app'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'SignFlow',
-      description: 'Sign language recognition and real-time gesture translation tool powered by computer vision.',
-      html_url: 'https://github.com/abhinavsai2006/SignFlow',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'Python',
-      updated_at: '2026-06-19T13:17:25Z',
-      topics: ['computer-vision', 'sign-language', 'python', 'ai'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'fitpulse',
-      description: 'Fitness tracking and health analytics application with activity monitoring dashboards.',
-      html_url: 'https://github.com/abhinavsai2006/fitpulse',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'JavaScript',
-      updated_at: '2026-04-14T18:27:39Z',
-      topics: ['health', 'javascript', 'web-app'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'Civic-AI',
-      description: 'AI-driven civic engagement platform for community problem reporting and resolution tracking.',
-      html_url: 'https://github.com/abhinavsai2006/Civic-AI',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'CSS',
-      updated_at: '2026-04-09T06:23:18Z',
-      topics: ['civic-tech', 'ai', 'web'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'LaundryHub',
-      description: 'On-demand laundry booking and service tracking web platform with real-time status updates.',
-      html_url: 'https://github.com/abhinavsai2006/LaundryHub',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'TypeScript',
-      updated_at: '2026-03-22T15:14:36Z',
-      topics: ['typescript', 'web-app', 'services'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'Quallium-Ai',
-      description: 'AI-based content generation and document synthesis engine for automated workflow productivity.',
-      html_url: 'https://github.com/abhinavsai2006/Quallium-Ai',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'CSS',
-      updated_at: '2026-03-06T18:40:14Z',
-      topics: ['ai', 'nlp', 'llm'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'EduVision-X',
-      description: 'AI-powered personalized education platform for adaptive learning and intelligent tutoring.',
-      html_url: 'https://github.com/abhinavsai2006/EduVision-X',
-      stargazers_count: 0,
-      forks_count: 1,
-      language: 'TypeScript',
-      updated_at: '2026-03-05T15:49:00Z',
-      topics: ['education', 'ai', 'typescript'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'Code-vision',
-      description: 'Code analysis, visual AST exploration, and automated refactoring recommendations.',
-      html_url: 'https://github.com/abhinavsai2006/Code-vision',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'JavaScript',
-      updated_at: '2026-03-05T16:15:17Z',
-      topics: ['developer-tools', 'javascript', 'ai'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'Sentiment-Analysis',
-      description: 'NLP-based sentiment classification model with microservices API for real-time text analysis.',
-      html_url: 'https://github.com/abhinavsai2006/Sentiment-Analysis',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'Python',
-      updated_at: '2026-02-20T16:08:53Z',
-      topics: ['python', 'nlp', 'machine-learning'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'Legal-Guard',
-      description: 'AI legal document analyzer and risk mitigation assistant for contract review.',
-      html_url: 'https://github.com/abhinavsai2006/Legal-Guard',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'Python',
-      updated_at: '2026-02-15T16:29:29Z',
-      topics: ['python', 'legal-tech', 'ai'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'Maya-AI',
-      description: 'Voice-based human-like personal AI assistant with real-time speech and modular architecture.',
-      html_url: 'https://github.com/abhinavsai2006/Maya-AI',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'Python',
-      updated_at: '2026-01-17T20:58:27Z',
-      topics: ['voice-ai', 'python', 'assistant'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'ultimate-career-ai',
-      description: 'AI career planning, resume optimization, and skill guidance platform.',
-      html_url: 'https://github.com/abhinavsai2006/ultimate-career-ai',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'JavaScript',
-      updated_at: '2025-09-17T14:52:29Z',
-      topics: ['career', 'ai', 'javascript'],
-      fork: false,
-      archived: false,
-    },
-    {
-      name: 'My-Portfiolo',
-      description: 'Personal portfolio website featuring dark aesthetic, dynamic project loading, and interactive UI.',
-      html_url: 'https://github.com/abhinavsai2006/My-Portfiolo',
-      stargazers_count: 0,
-      forks_count: 0,
-      language: 'CSS',
-      updated_at: '2026-07-26T14:56:24Z',
-      topics: ['portfolio', 'css', 'javascript'],
-      fork: false,
-      archived: false,
-    },
+  var FALLBACK_REPOS = [
+    { name: 'DeepCoalSeg', description: 'Deep learning model for coal petrography image segmentation and microscopic feature analysis.', html_url: 'https://github.com/abhinavsai2006/DeepCoalSeg', stargazers_count: 0, language: 'Python', updated_at: '2026-07-25T19:16:06Z', topics: ['deep-learning', 'computer-vision', 'python'], fork: false, archived: false },
+    { name: 'INSURECORE', description: 'AI-powered core insurance platform for modern policy management and automated claims processing.', html_url: 'https://github.com/abhinavsai2006/INSURECORE', stargazers_count: 0, language: 'TypeScript', updated_at: '2026-07-22T20:13:41Z', topics: ['ai', 'typescript', 'fullstack'], fork: false, archived: false },
+    { name: 'Syntactic-Intelligence', description: 'NLP and syntactic structure analysis engine for automated code and text parsing.', html_url: 'https://github.com/abhinavsai2006/Syntactic-Intelligence', stargazers_count: 0, language: 'Python', updated_at: '2026-07-19T17:41:20Z', topics: ['nlp', 'python', 'machine-learning'], fork: false, archived: false },
+    { name: 'AI-Code-reviewer', description: 'AI-assisted automated code review application providing instant feedback and quality checks.', html_url: 'https://github.com/abhinavsai2006/AI-Code-reviewer', stargazers_count: 0, language: 'HTML', updated_at: '2026-07-17T17:37:16Z', topics: ['ai', 'code-review', 'javascript'], fork: false, archived: false },
+    { name: 'SmartERP', description: 'Enterprise resource planning web application for resource management and analytics.', html_url: 'https://github.com/abhinavsai2006/SmartERP', stargazers_count: 0, language: 'TypeScript', updated_at: '2026-07-04T08:11:59Z', topics: ['typescript', 'erp', 'web-app'], fork: false, archived: false },
+    { name: 'SignFlow', description: 'Sign language recognition and real-time gesture translation tool powered by computer vision.', html_url: 'https://github.com/abhinavsai2006/SignFlow', stargazers_count: 0, language: 'Python', updated_at: '2026-06-19T13:17:25Z', topics: ['computer-vision', 'sign-language', 'python'], fork: false, archived: false },
+    { name: 'fitpulse', description: 'Fitness tracking and health analytics application with activity monitoring dashboards.', html_url: 'https://github.com/abhinavsai2006/fitpulse', stargazers_count: 0, language: 'JavaScript', updated_at: '2026-04-14T18:27:39Z', topics: ['health', 'javascript', 'web-app'], fork: false, archived: false },
+    { name: 'Civic-AI', description: 'Automated citizen issue sorting using OpenCV and NLP classification to route complaints to city dashboards.', html_url: 'https://github.com/abhinavsai2006/Civic-AI', stargazers_count: 0, language: 'Python', updated_at: '2026-04-09T06:23:18Z', topics: ['civic-tech', 'fastapi', 'opencv'], fork: false, archived: false },
+    { name: 'LaundryHub', description: 'Real-time QR order tracking SaaS built with Firebase and role-based portal flows.', html_url: 'https://github.com/abhinavsai2006/LaundryHub', stargazers_count: 0, language: 'TypeScript', updated_at: '2026-03-22T15:14:36Z', topics: ['typescript', 'firebase', 'saas'], fork: false, archived: false },
+    { name: 'Quallium-Ai', description: 'AI document synthesis and municipal triage agent built with Gemini API.', html_url: 'https://github.com/abhinavsai2006/Quallium-Ai', stargazers_count: 0, language: 'CSS', updated_at: '2026-03-06T18:40:14Z', topics: ['ai', 'nlp', 'gemini-api'], fork: false, archived: false },
+    { name: 'EduVision-X', description: 'Simulation environment and presentation tool with AI workflows, coding lab and type-safe REST APIs.', html_url: 'https://github.com/abhinavsai2006/EduVision-X', stargazers_count: 0, language: 'TypeScript', updated_at: '2026-03-05T15:49:00Z', topics: ['education', 'nextjs', 'typescript'], fork: false, archived: false },
+    { name: 'Code-vision', description: 'Code analysis, visual AST exploration, and automated refactoring recommendations.', html_url: 'https://github.com/abhinavsai2006/Code-vision', stargazers_count: 0, language: 'JavaScript', updated_at: '2026-03-05T16:15:17Z', topics: ['developer-tools', 'javascript', 'ai'], fork: false, archived: false },
+    { name: 'Sentiment-Analysis', description: 'Hybrid multi-domain sentiment analysis framework using ML, deep learning and Transformers.', html_url: 'https://github.com/abhinavsai2006/Sentiment-Analysis', stargazers_count: 0, language: 'Python', updated_at: '2026-02-20T16:08:53Z', topics: ['python', 'nlp', 'transformers'], fork: false, archived: false },
+    { name: 'Legal-Guard', description: 'AI legal document analyzer and risk mitigation assistant for contract review.', html_url: 'https://github.com/abhinavsai2006/Legal-Guard', stargazers_count: 0, language: 'Python', updated_at: '2026-02-15T16:29:29Z', topics: ['python', 'legal-tech', 'ai'], fork: false, archived: false },
+    { name: 'Maya-AI', description: 'Voice-based personal AI assistant with real-time speech and modular architecture.', html_url: 'https://github.com/abhinavsai2006/Maya-AI', stargazers_count: 0, language: 'Python', updated_at: '2026-01-17T20:58:27Z', topics: ['voice-ai', 'python', 'assistant'], fork: false, archived: false },
+    { name: 'CricketConnect-Pro', description: 'Venue booking and tournament management application with role-based access controls.', html_url: 'https://github.com/abhinavsai2006/CricketConnect-Pro', stargazers_count: 0, language: 'TypeScript', updated_at: '2025-11-12T10:00:00Z', topics: ['typescript', 'react', 'postgresql'], fork: false, archived: false },
+    { name: 'ultimate-career-ai', description: 'AI career planning, resume optimization, and skill guidance platform.', html_url: 'https://github.com/abhinavsai2006/ultimate-career-ai', stargazers_count: 0, language: 'JavaScript', updated_at: '2025-09-17T14:52:29Z', topics: ['career', 'ai', 'javascript'], fork: false, archived: false },
   ];
 
-  let allRepos = [];
-  let filteredRepos = [];
-  let currentLanguageFilter = 'all';
-  let currentSort = 'updated';
-  let searchQuery = '';
+  var allRepos = FALLBACK_REPOS.slice();
+  var currentLanguage = 'all';
+  var currentSort = 'updated';
+  var searchQuery = '';
 
-  // DOM Elements
-  const gridEl = document.getElementById('projects-grid');
-  const searchInput = document.getElementById('projects-search-input');
-  const sortSelect = document.getElementById('projects-sort-select');
-  const filtersContainer = document.getElementById('projects-filters');
-  const totalReposNum = document.getElementById('stat-repos-num');
-  const totalStarsNum = document.getElementById('stat-stars-num');
-  const totalLangsNum = document.getElementById('stat-langs-num');
+  var gridEl = document.getElementById('projects-grid');
+  var searchInput = document.getElementById('projects-search-input');
+  var sortSelect = document.getElementById('projects-sort-select');
+  var filtersEl = document.getElementById('projects-filters');
+  var statusEl = document.getElementById('projects-status');
+  var noticeEl = document.getElementById('projects-notice');
+  var noticeTextEl = document.getElementById('projects-notice-text');
+  var refreshBtn = document.getElementById('projects-refresh-btn');
+  var reposNum = document.getElementById('stat-repos-num');
+  var starsNum = document.getElementById('stat-stars-num');
+  var langsNum = document.getElementById('stat-langs-num');
 
-  // Format date nicely (e.g., "Jul 2026" or "2 days ago")
-  function formatDate(isoString) {
-    if (!isoString) return '';
-    const date = new Date(isoString);
-    const now = new Date();
-    const diffTime = Math.abs(now - date);
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0) return 'Updated today';
-    if (diffDays === 1) return 'Updated yesterday';
-    if (diffDays < 30) return `Updated ${diffDays} days ago`;
-
-    return 'Updated ' + date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  function esc(s) {
+    if (!s) return '';
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
 
-  // Show Skeleton Loading State
-  function renderSkeletons() {
-    if (!gridEl) return;
-    gridEl.innerHTML = Array(6)
-      .fill(0)
-      .map(
-        () => `
-        <div class="skeleton-card">
-          <div>
-            <div class="skeleton-box skeleton-title"></div>
-            <div class="skeleton-box skeleton-text-1"></div>
-            <div class="skeleton-box skeleton-text-2"></div>
-          </div>
-          <div class="skeleton-box skeleton-meta"></div>
-        </div>
-      `
-      )
-      .join('');
+  function formatDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
   }
 
-  // Display Notice Banner (for rate-limit fallback or cached state)
-  function showNotice(message) {
-    if (!gridEl || !gridEl.parentNode) return;
-    let noticeEl = document.getElementById('projects-notice');
-    if (!noticeEl) {
-      noticeEl = document.createElement('div');
-      noticeEl.id = 'projects-notice';
-      noticeEl.className = 'projects-notice';
-      gridEl.parentNode.insertBefore(noticeEl, gridEl);
-    }
-    noticeEl.innerHTML = `<span>ℹ️ ${escapeHTML(message)}</span>`;
-    noticeEl.style.display = 'flex';
-  }
-
-  // Remove Notice Banner
-  function removeNotice() {
-    const noticeEl = document.getElementById('projects-notice');
-    if (noticeEl) {
-      noticeEl.style.display = 'none';
-    }
-  }
-
-  // Fetch Repositories from GitHub API with Caching and Fallback
-  async function fetchRepositories() {
-    renderSkeletons();
-
-    // Check LocalStorage Cache
-    let cachedRepos = null;
+  function readCache() {
     try {
-      const cachedStr = localStorage.getItem(CACHE_KEY);
-      if (cachedStr) {
-        const parsed = JSON.parse(cachedStr);
-        if (parsed && Array.isArray(parsed.data) && parsed.data.length > 0) {
-          cachedRepos = parsed.data;
-        }
-      }
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return p && Array.isArray(p.data) && p.data.length ? p : null;
     } catch (e) {
-      console.warn('LocalStorage cache read error:', e);
+      return null;
     }
+  }
 
+  function writeCache(payload) {
     try {
-      const response = await fetch(API_URL, {
-        headers: {
-          Accept: 'application/vnd.github.v3+json',
-        },
-      });
-
-      if (!response.ok) {
-        throw new Error(`GitHub API returned status ${response.status}`);
-      }
-
-      const data = await response.json();
-
-      // Filter out forks & draft repositories
-      allRepos = data.filter((repo) => !repo.fork && !repo.archived);
-
-      // Save to LocalStorage cache
-      try {
-        localStorage.setItem(
-          CACHE_KEY,
-          JSON.stringify({ timestamp: Date.now(), data: allRepos })
-        );
-      } catch (e) {
-        // Ignore quota / private browsing errors
-      }
-
-      removeNotice();
-      processAndRenderRepos(allRepos);
-    } catch (err) {
-      console.warn('GitHub API Fetch fallback triggered:', err.message);
-
-      if (cachedRepos && cachedRepos.length > 0) {
-        allRepos = cachedRepos;
-        removeNotice();
-        processAndRenderRepos(allRepos);
-      } else if (FALLBACK_REPOS && FALLBACK_REPOS.length > 0) {
-        allRepos = FALLBACK_REPOS;
-        removeNotice();
-        processAndRenderRepos(allRepos);
-      } else {
-        renderError(err.message);
-      }
-    }
+      localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+    } catch (e) {}
   }
 
-  // Populate UI elements after fetching / falling back to repos
-  function processAndRenderRepos(repos) {
-    // Populate Language Filters
-    buildLanguageFilters(repos);
-
-    // Calculate & Render Stats
-    updateStats(repos);
-
-    // Filter & Render Cards
-    applyFiltersAndSort();
-  }
-
-  // Calculate & Display Stats
   function updateStats(repos) {
-    if (totalReposNum) totalReposNum.textContent = repos.length;
-
-    const totalStars = repos.reduce((acc, repo) => acc + (repo.stargazers_count || 0), 0);
-    if (totalStarsNum) totalStarsNum.textContent = totalStars;
-
-    const languages = new Set(repos.map((r) => r.language).filter(Boolean));
-    if (totalLangsNum) totalLangsNum.textContent = languages.size;
+    if (reposNum) reposNum.textContent = repos.length;
+    if (starsNum) {
+      starsNum.textContent = repos.reduce(function (acc, r) {
+        return acc + (r.stargazers_count || 0);
+      }, 0);
+    }
+    if (langsNum) {
+      langsNum.textContent = new Set(repos.map(function (r) { return r.language; }).filter(Boolean)).size;
+    }
   }
 
-  // Build Language Filter Buttons
-  function buildLanguageFilters(repos) {
-    if (!filtersContainer) return;
+  function buildLanguagePills(repos) {
+    if (!filtersEl) return;
+    var counts = {};
+    repos.forEach(function (r) {
+      if (r.language) counts[r.language] = (counts[r.language] || 0) + 1;
+    });
+    var langs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
 
-    const langCounts = {};
-    repos.forEach((repo) => {
-      if (repo.language) {
-        langCounts[repo.language] = (langCounts[repo.language] || 0) + 1;
-      }
+    var html =
+      '<button type="button" class="pill" data-lang="all" aria-pressed="' +
+      (currentLanguage === 'all') +
+      '">All (' +
+      repos.length +
+      ')</button>';
+
+    langs.forEach(function (lang) {
+      html +=
+        '<button type="button" class="pill" data-lang="' +
+        esc(lang) +
+        '" aria-pressed="' +
+        (currentLanguage === lang) +
+        '">' +
+        esc(lang) +
+        ' (' +
+        counts[lang] +
+        ')</button>';
     });
 
-    // Sort languages by count descending
-    const sortedLangs = Object.keys(langCounts).sort((a, b) => langCounts[b] - langCounts[a]);
-
-    const buttonsHTML = `
-      <button class="filter-btn filter-pill active is-active" data-lang="all">
-        All (${repos.length})
-      </button>
-      ${sortedLangs
-        .map(
-          (lang) => `
-        <button class="filter-btn filter-pill" data-lang="${lang}">
-          ${lang} (${langCounts[lang]})
-        </button>
-      `
-        )
-        .join('')}
-    `;
-
-    filtersContainer.innerHTML = buttonsHTML;
-
-    // Attach click listeners to filter buttons
-    filtersContainer.querySelectorAll('.filter-btn, .filter-pill').forEach((btn) => {
+    filtersEl.innerHTML = html;
+    filtersEl.querySelectorAll('.pill').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        filtersContainer.querySelectorAll('.filter-btn, .filter-pill').forEach((b) => {
-          b.classList.remove('active');
-          b.classList.remove('is-active');
-        });
-        btn.classList.add('active');
-        btn.classList.add('is-active');
-        currentLanguageFilter = btn.dataset.lang;
-        applyFiltersAndSort();
+        filtersEl.querySelectorAll('.pill').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        btn.setAttribute('aria-pressed', 'true');
+        currentLanguage = btn.getAttribute('data-lang') || 'all';
+        applyFilters();
       });
     });
   }
 
-  // Apply Search, Language Filters, and Sorting
-  function applyFiltersAndSort() {
-    let result = [...allRepos];
-
-    // Search query filter
-    if (searchQuery.trim() !== '') {
-      const q = searchQuery.toLowerCase().trim();
-      result = result.filter(
-        (repo) =>
-          repo.name.toLowerCase().includes(q) ||
-          (repo.description && repo.description.toLowerCase().includes(q)) ||
-          (repo.language && repo.language.toLowerCase().includes(q)) ||
-          (repo.topics && repo.topics.some((t) => t.toLowerCase().includes(q)))
-      );
-    }
-
-    // Language filter
-    if (currentLanguageFilter !== 'all') {
-      result = result.filter((repo) => repo.language === currentLanguageFilter);
-    }
-
-    // Sort repos
-    if (currentSort === 'updated') {
-      result.sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
-    } else if (currentSort === 'stars') {
-      result.sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
-    } else if (currentSort === 'name') {
-      result.sort((a, b) => a.name.localeCompare(b.name));
-    }
-
-    filteredRepos = result;
-    renderProjects(filteredRepos);
-  }
-
-  // Render Project Cards to HTML
-  function renderProjects(repos) {
+  function renderRepos(list) {
     if (!gridEl) return;
+    if (statusEl) {
+      statusEl.textContent = 'Showing ' + list.length + ' of ' + allRepos.length + ' repositories';
+    }
 
-    if (repos.length === 0) {
-      gridEl.innerHTML = `
-        <div class="projects-empty">
-          <div class="projects-empty__icon">🔍</div>
-          <h3 class="projects-empty__title">No Projects Found</h3>
-          <p class="projects-empty__text">No repositories match your current search or filter criteria.</p>
-        </div>
-      `;
+    if (list.length === 0) {
+      gridEl.innerHTML = '<div style="padding:36px 0;color:var(--mute);">No repositories match your current search or filter.</div>';
       return;
     }
 
-    gridEl.innerHTML = repos.map((repo) => createRepoCardHTML(repo)).join('');
+    gridEl.innerHTML = list
+      .map(function (repo) {
+        var lang = repo.language || 'Code';
+        var updated = formatDate(repo.updated_at);
+        var desc = repo.description || 'Repository source code and documentation.';
+        var topics = Array.isArray(repo.topics) ? repo.topics.slice(0, 4) : [];
+        return (
+          '<article class="card"><div class="bd">' +
+          '<h3>' +
+          esc(repo.name) +
+          '<span>' +
+          esc(updated) +
+          '</span></h3>' +
+          '<p>' +
+          esc(desc) +
+          '</p>' +
+          '<div class="card-foot">' +
+          '<ul class="tags"><li>' +
+          esc(lang) +
+          '</li>' +
+          (repo.stargazers_count > 0 ? '<li>&#9733; ' + repo.stargazers_count + '</li>' : '') +
+          topics.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
+          '</ul>' +
+          '<a class="card-link" href="' +
+          esc(repo.html_url) +
+          '" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>' +
+          '</div></div></article>'
+        );
+      })
+      .join('');
+  }
 
-    // Attach Mousemove Spotlight & Hover listeners
-    gridEl.querySelectorAll('.repo-card').forEach((card) => {
-      card.addEventListener('mousemove', function (e) {
-        const rect = card.getBoundingClientRect();
-        const x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
-        const y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
-        card.style.setProperty('--mx', x + '%');
-        card.style.setProperty('--my', y + '%');
+  function applyFilters() {
+    var result = allRepos.slice();
+
+    if (searchQuery.trim() !== '') {
+      var q = searchQuery.toLowerCase().trim();
+      result = result.filter(function (repo) {
+        return (
+          repo.name.toLowerCase().indexOf(q) !== -1 ||
+          (repo.description && repo.description.toLowerCase().indexOf(q) !== -1) ||
+          (repo.language && repo.language.toLowerCase().indexOf(q) !== -1) ||
+          (Array.isArray(repo.topics) && repo.topics.some(function (t) { return t.toLowerCase().indexOf(q) !== -1; }))
+        );
       });
-    });
+    }
 
-    if (window.attachCursorHovers) {
-      window.attachCursorHovers();
+    if (currentLanguage !== 'all') {
+      result = result.filter(function (repo) { return repo.language === currentLanguage; });
+    }
+
+    if (currentSort === 'updated') {
+      result.sort(function (a, b) { return new Date(b.updated_at) - new Date(a.updated_at); });
+    } else if (currentSort === 'stars') {
+      result.sort(function (a, b) { return (b.stargazers_count || 0) - (a.stargazers_count || 0); });
+    } else if (currentSort === 'name') {
+      result.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    }
+
+    renderRepos(result);
+  }
+
+  function renderAll(repos) {
+    allRepos = repos;
+    updateStats(repos);
+    buildLanguagePills(repos);
+    applyFilters();
+  }
+
+  async function sync(force) {
+    var cached = readCache();
+    var now = Date.now();
+    renderAll(cached ? cached.data : FALLBACK_REPOS);
+
+    if (!force && cached && now - cached.timestamp < CACHE_TTL_MS) {
+      if (noticeEl) noticeEl.hidden = true;
+      return;
+    }
+
+    var headers = { Accept: 'application/vnd.github.v3+json' };
+    if (cached && cached.etag) headers['If-None-Match'] = cached.etag;
+
+    try {
+      var res = await fetch(API_URL, { headers: headers });
+      if (res.status === 304 && cached) {
+        writeCache({ timestamp: now, etag: cached.etag, data: cached.data });
+        if (noticeEl) noticeEl.hidden = true;
+        return;
+      }
+      if (!res.ok) throw new Error('Status ' + res.status);
+
+      var raw = await res.json();
+      var repos = raw.filter(function (r) { return !r.fork && !r.archived; });
+      writeCache({ timestamp: now, etag: res.headers.get('ETag') || null, data: repos });
+      if (noticeEl) noticeEl.hidden = true;
+      renderAll(repos);
+    } catch (e) {
+      if (noticeEl && noticeTextEl) {
+        noticeTextEl.textContent = cached
+          ? 'Showing cached GitHub data.'
+          : 'Showing verified offline repository snapshot (GitHub API unavailable).';
+        noticeEl.hidden = false;
+      }
     }
   }
 
-  // Generate HTML for a Single Repo Card
-  function createRepoCardHTML(repo) {
-    const lang = repo.language || 'Code';
-    const langColor = LANG_COLORS[lang] || LANG_COLORS.Default;
-    const updatedFormatted = formatDate(repo.updated_at);
-    const desc = repo.description || 'No description provided for this repository.';
-    const topics = repo.topics || [];
-
-    const topicsHTML = topics.length > 0
-      ? `<div class="repo-card__topics">
-          ${topics.slice(0, 4).map((t) => `<span class="repo-topic">${t}</span>`).join('')}
-         </div>`
-      : '';
-
-    return `
-      <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="repo-card" data-cursor-label="View">
-        <div>
-          <div class="repo-card__header">
-            <h3 class="repo-card__name">${escapeHTML(repo.name)}</h3>
-            <svg class="repo-card__gh-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-            </svg>
-          </div>
-          <p class="repo-card__desc">${escapeHTML(desc)}</p>
-          ${topicsHTML}
-        </div>
-
-        <div>
-          <div class="repo-card__footer">
-            <div class="repo-card__meta-left">
-              <span class="repo-card__lang">
-                <span class="repo-card__lang-dot" style="background-color: ${langColor};"></span>
-                ${lang}
-              </span>
-              ${
-                repo.stargazers_count > 0
-                  ? `<span class="repo-card__stars">★ ${repo.stargazers_count}</span>`
-                  : ''
-              }
-              ${
-                repo.forks_count > 0
-                  ? `<span class="repo-card__forks">🍴 ${repo.forks_count}</span>`
-                  : ''
-              }
-            </div>
-            <span class="repo-card__updated">${updatedFormatted}</span>
-          </div>
-          <span class="repo-card__btn">
-            View on GitHub
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </span>
-        </div>
-      </a>
-    `;
-  }
-
-  // Render Error Message
-  function renderError(message) {
-    if (!gridEl) return;
-    gridEl.innerHTML = `
-      <div class="projects-error">
-        <div class="projects-error__icon">⚠️</div>
-        <h3 class="projects-error__title">Unable to Load Repositories</h3>
-        <p class="projects-error__text">${escapeHTML(message)}</p>
-        <button id="retry-btn" class="btn btn--outline">Retry Fetching</button>
-      </div>
-    `;
-
-    const retryBtn = document.getElementById('retry-btn');
-    if (retryBtn) {
-      retryBtn.addEventListener('click', fetchRepositories);
-    }
-  }
-
-  // Utility to escape HTML and prevent XSS
-  function escapeHTML(str) {
-    if (!str) return '';
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
-  }
-
-  // Initialize Search & Sort Listeners
-  function initControls() {
+  function init() {
     if (searchInput) {
       searchInput.addEventListener('input', function (e) {
         searchQuery = e.target.value;
-        applyFiltersAndSort();
+        applyFilters();
       });
     }
-
     if (sortSelect) {
       sortSelect.addEventListener('change', function (e) {
         currentSort = e.target.value;
-        applyFiltersAndSort();
+        applyFilters();
       });
     }
-  }
-
-  // Initialize Mobile Navigation Toggle
-  function initMobileMenu() {
-    const hamburger = document.getElementById('nav-hamburger');
-    const overlay = document.getElementById('menu-overlay');
-    if (!hamburger || !overlay) return;
-
-    hamburger.addEventListener('click', function () {
-      const isOpen = overlay.classList.contains('is-open');
-      overlay.classList.toggle('is-open', !isOpen);
-      hamburger.classList.toggle('is-active', !isOpen);
-      document.body.classList.toggle('menu-open', !isOpen);
-    });
-
-    overlay.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', function () {
-        overlay.classList.remove('is-open');
-        hamburger.classList.remove('is-active');
-        document.body.classList.remove('menu-open');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', function () {
+        sync(true);
       });
-    });
-  }
-
-  // Initialize Custom Smooth Cursor
-  function initCustomCursor() {
-    if (window.matchMedia('(hover: none)').matches) return;
-
-    const cursorEl = document.getElementById('cursor');
-    const dotEl = document.getElementById('cursor-dot');
-    if (!cursorEl || !dotEl) return;
-
-    const labelEl = cursorEl.querySelector('.cursor__label');
-
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-
-    document.addEventListener('mousemove', function (e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dotEl.style.transform = 'translate(' + mouseX + 'px, ' + mouseY + 'px) translate(-50%, -50%)';
-    });
-
-    function renderCursor() {
-      cursorX += (mouseX - cursorX) * 0.15;
-      cursorY += (mouseY - cursorY) * 0.15;
-      cursorEl.style.transform = 'translate(' + cursorX + 'px, ' + cursorY + 'px)';
-      requestAnimationFrame(renderCursor);
     }
-    renderCursor();
-
-    window.attachCursorHovers = function () {
-      const interactiveEls = document.querySelectorAll(
-        'a, button, [data-magnetic], .repo-card, .article-card, input, select'
-      );
-
-      interactiveEls.forEach(function (el) {
-        if (el.dataset.cursorBound) return;
-        el.dataset.cursorBound = 'true';
-
-        el.addEventListener('mouseenter', function () {
-          const label = el.getAttribute('data-cursor-label');
-          if (label) {
-            cursorEl.classList.add('has-label');
-            cursorEl.classList.remove('is-hovering');
-            if (labelEl) labelEl.textContent = label;
-          } else {
-            cursorEl.classList.add('is-hovering');
-            cursorEl.classList.remove('has-label');
-          }
-        });
-
-        el.addEventListener('mouseleave', function () {
-          cursorEl.classList.remove('is-hovering', 'has-label');
-          if (labelEl) labelEl.textContent = '';
-        });
-      });
-    };
-
-    window.attachCursorHovers();
+    sync(false);
   }
 
-  // Initialize Everything on DOM Content Loaded
-  document.addEventListener('DOMContentLoaded', function () {
-    initMobileMenu();
-    initControls();
-    initCustomCursor();
-    fetchRepositories();
-  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();

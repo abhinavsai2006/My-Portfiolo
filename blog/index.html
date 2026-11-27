@@ -1,149 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Insights &amp; Blog — Abhinav Sai | AI &amp; Software Engineering</title>
-  <meta name="description" content="Technical articles, learnings, and insights on Generative AI, machine learning, Hedera Hashgraph Web3, and hackathon engineering by Abhinav Sai.">
-  <meta name="theme-color" content="#0c0c0c">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Insights & Blog — Abhinav Sai | AI & Software Engineering">
-  <meta property="og:description" content="Technical articles and learnings on Generative AI, Web3, and Software Engineering.">
-  <meta property="og:type" content="website">
-
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%230c0c0c%22 width=%22100%22 height=%22100%22 rx=%2220%22/><text x=%2250%22 y=%2268%22 font-family=%22sans-serif%22 font-size=%2240%22 font-weight=%22700%22 fill=%22%23C8A97E%22 text-anchor=%22middle%22>AS</text></svg>">
-
-  <!-- Fonts -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing &mdash; Abhinav Sai Madapati</title>
+  <meta name="description" content="Technical notes, hackathon breakdowns, and reflections on Generative AI and Hedera Hashgraph by Abhinav Sai Madapati.">
+  <link rel="canonical" href="https://abhinavsai.com/blog/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d7dbe2'/%3E%3Crect x='14' y='14' width='36' height='36' rx='9' fill='%230b57d0'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-weight='700' font-size='17' fill='white'%3EAS%3C/text%3E%3C/svg%3E">
+  <script>
+    try {
+      var th = localStorage.getItem('as-theme');
+      if (th === 'dark' || th === 'light') {
+        document.documentElement.dataset.theme = th;
+      } else {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Styles (Standalone Blog CSS) -->
-  <link rel="stylesheet" href="css/blog.css">
-  <link rel="stylesheet" href="../css/blog.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
-  <!-- ==================== CUSTOM CURSOR ==================== -->
-  <div class="cursor" id="cursor">
-    <div class="cursor__circle"></div>
-    <span class="cursor__label"></span>
-  </div>
-  <div class="cursor-dot" id="cursor-dot"></div>
+  <a href="#main-content" class="skip">Skip to content</a>
 
-  <!-- ==================== NAVIGATION ==================== -->
-  <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a href="https://abhinavsai.com/" class="nav__logo">
-        <span>AS</span>
-      </a>
-      <nav class="nav__links" aria-label="Main navigation">
-        <a href="https://abhinavsai.com/#about" class="nav__link">About</a>
-        <a href="https://abhinavsai.com/#work" class="nav__link">Featured</a>
-        <a href="https://abhinavsai.com/#services" class="nav__link">Skills</a>
-        <a href="index.html" class="nav__link is-active" style="color: var(--c-accent);">Blog</a>
-        <a href="https://abhinavsai.com/projects" class="nav__link">All Projects</a>
-        <a href="https://abhinavsai.com/#contact" class="nav__link nav__link--cta">Let's Connect</a>
-      </nav>
-      <button class="nav__hamburger" id="nav-hamburger" aria-label="Toggle navigation menu">
-        <div class="nav__hamburger-lines">
-          <span></span>
-          <span></span>
-        </div>
-      </button>
-    </div>
-  </header>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="mk" href="../index.html"><i aria-hidden="true"></i><span>Abhinav Sai<span class="sur"> Madapati</span></span></a>
+    <ul>
+      <li><a href="../index.html#work">Work</a></li>
+      <li><a href="../index.html#journey">Journey</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#awards">Achievements</a></li>
+      <li><a href="../index.html#writing">Writing</a></li>
+      <li><a href="index.html" aria-current="page">Blog</a></li>
+      <li><a href="../projects/">Projects</a></li>
+    </ul>
+    <button class="tbtn" type="button" id="theme" aria-label="Switch to dark mode"><span class="ms" aria-hidden="true">dark_mode</span></button>
+    <a class="chipbtn" href="../index.html#contact">Contact</a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
+  </nav>
 
-  <!-- ==================== MOBILE MENU OVERLAY ==================== -->
-  <div class="menu-overlay" id="menu-overlay">
-    <nav class="menu-overlay__nav" aria-label="Mobile navigation">
-      <a href="https://abhinavsai.com/#about" class="menu-overlay__link" data-index="01"><span>About</span></a>
-      <a href="https://abhinavsai.com/#work" class="menu-overlay__link" data-index="02"><span>Featured</span></a>
-      <a href="https://abhinavsai.com/#services" class="menu-overlay__link" data-index="03"><span>Skills</span></a>
-      <a href="https://abhinavsai.com/#experience" class="menu-overlay__link" data-index="04"><span>Journey</span></a>
-      <a href="https://abhinavsai.com/projects" class="menu-overlay__link" data-index="05"><span>Projects</span></a>
-      <a href="index.html" class="menu-overlay__link" data-index="06"><span style="color: var(--c-accent);">Blog</span></a>
-      <a href="https://abhinavsai.com/#contact" class="menu-overlay__link" data-index="07"><span>Contact</span></a>
-    </nav>
-    <div class="menu-overlay__footer">
-      <div class="menu-overlay__footer-socials">
-        <a href="https://github.com/abhinavsai2006" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/madapatiabhinav-sai" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <span class="menu-overlay__footer-email">hello@abhinavsai.com</span>
-    </div>
+  <div class="sheet" id="sheet">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#journey">Journey</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="../projects/">Projects</a>
+    <a href="../index.html#contact">Contact</a>
   </div>
 
-  <main>
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="blog-hero">
-      <div class="container">
-        <div class="blog-hero__header">
-          <span class="blog-hero__tag">// TECHNICAL INSIGHTS &amp; WRITING</span>
-          <h1 class="blog-hero__title">Thoughts &amp; Learnings</h1>
-          <p class="blog-hero__subtitle">
-            Essays, architecture breakdowns, certification reflections, and practical engineering lessons from building AI agents, Web3 systems, and software products.
-          </p>
-        </div>
+  <main id="main-content">
+    <header class="sub-head">
+      <div class="wrap">
+        <span class="kicker">Technical notes &amp; writing</span>
+        <h1>Thoughts &amp; <span class="it">learnings</span></h1>
+        <p>Architecture notes, hackathon post-mortems, and engineering takeaways from building AI pipelines and distributed ledgers.</p>
       </div>
-    </section>
+    </header>
 
-    <!-- ==================== ARTICLES SECTION ==================== -->
-    <section style="padding: var(--space-lg) 0 var(--section-py);">
-      <div class="container">
-
-        <!-- Toolbar: Search & Category Filters -->
-        <div class="blog-toolbar">
-          <div class="blog-search">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" id="blog-search-input" placeholder="Search articles by keyword or tag..." aria-label="Search articles">
-          </div>
-
-          <div class="blog-filters" id="blog-filters">
-            <button class="filter-pill is-active" data-category="all">All Topics</button>
-            <button class="filter-pill" data-category="ai engineering">AI Engineering</button>
-            <button class="filter-pill" data-category="hackathons & build">Hackathons &amp; Build</button>
-            <button class="filter-pill" data-category="web3 / blockchain">Web3 / Blockchain</button>
-          </div>
+    <section class="sub-body" aria-label="Articles">
+      <div class="wrap">
+        <div class="toolbar">
+          <label for="blog-search-input" class="sr-only">Search articles</label>
+          <input type="search" id="blog-search-input" placeholder="Search articles or tags...">
         </div>
 
-        <!-- Articles Grid -->
-        <div class="blog-grid" id="blog-grid">
-          <!-- Dynamically rendered by JS -->
+        <div class="pills" id="blog-filters" role="group" aria-label="Filter by topic">
+          <button type="button" class="pill" data-category="all" aria-pressed="true">All</button>
+          <button type="button" class="pill" data-category="ai engineering" aria-pressed="false">AI Engineering</button>
+          <button type="button" class="pill" data-category="hackathons & build" aria-pressed="false">Hackathons</button>
+          <button type="button" class="pill" data-category="web3 / blockchain" aria-pressed="false">Web3 / Blockchain</button>
         </div>
 
+        <p class="sub-status" id="blog-status" aria-live="polite">Showing 4 of 4 articles</p>
+
+        <div class="rows" id="blog-rows">
+          <a class="rw" href="generative-ai-infrastructure.html" data-category="ai engineering" data-tags="GenerativeAI MicrosoftCopilot ResponsibleAI">
+            <h3>Generative AI as Infrastructure: Lessons from Microsoft &times; LinkedIn Learning</h3>
+            <span>AI Engineering &middot; Jul 2026</span>
+            <span class="ar" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span>
+          </a>
+
+          <a class="rw" href="building-qualium-ai.html" data-category="hackathons & build" data-tags="QualiumAI GeminiAPI ComputerVision HackAura">
+            <h3>Building Qualium AI: Architecting an Agentic Pipeline with Gemini API</h3>
+            <span>Hackathons &middot; Jun 2026</span>
+            <span class="ar" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span>
+          </a>
+
+          <a class="rw" href="hedera-hashgraph-hcda-hcf.html" data-category="web3 / blockchain" data-tags="Hedera HCDA HCF Hashgraph Web3">
+            <h3>Demystifying Hashgraph Consensus: Earning Hedera HCDA &amp; HCF</h3>
+            <span>Web3 / Blockchain &middot; Jun 2026</span>
+            <span class="ar" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span>
+          </a>
+
+          <a class="rw" href="google-build-with-ai-bootcamp.html" data-category="hackathons & build" data-tags="GoogleForDevelopers BuildWithAI Hack2Skill PromptEngineering">
+            <h3>Hands-On Insights from the Google for Developers Build with AI Bootcamp</h3>
+            <span>Hackathons &middot; Jun 2026</span>
+            <span class="ar" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span>
+          </a>
+        </div>
+
+        <p id="blog-empty" style="padding:36px 0;color:var(--mute);" hidden>No articles match your filter.</p>
+
+        <footer>
+          <span>&#169; 2026 Madapati Abhinav Sai</span>
+          <div class="f-acts">
+            <a href="../index.html">Home</a>
+            <a href="../projects/">Projects</a>
+            <a href="../assets/Resume.pdf">Resume</a>
+            <a href="mailto:hello@abhinavsai.com">hello@abhinavsai.com</a>
+          </div>
+          <div class="f-acts">
+            <button type="button" id="theme2">Light mode</button>
+            <button type="button" id="up">Back to top &#8593;</button>
+          </div>
+        </footer>
       </div>
     </section>
   </main>
 
-  <!-- ==================== ARTICLE MODAL VIEWER ==================== -->
-  <div class="article-modal" id="article-modal" role="dialog" aria-modal="true">
-    <div class="article-modal__content">
-      <button class="article-modal__close" id="modal-close" aria-label="Close article">&times;</button>
-      <div class="article-modal__body" id="modal-body">
-        <!-- Content injected dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <span class="footer__copy">&copy; 2026 Abhinav Sai. All rights reserved.</span>
-        <a href="https://www.linkedin.com/in/madapati-abhinav-sai/" target="_blank" rel="noopener noreferrer" class="creds__linkedin">
-          LinkedIn Articles ↗
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="js/blog.js"></script>
-  <script src="../js/blog.js"></script>
+  <script src="../js/sub.js" defer></script>
+  <script src="../js/blog.js" defer></script>
 </body>
+
 </html>

@@ -2,1500 +2,352 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abhinav Sai — B.Tech CSE | AI &amp; ML Developer</title>
-  <meta name="description"
-    content="Portfolio of Abhinav Sai Madapati — B.Tech CSE student at VIT-AP University, exploring AI/ML, software development, and creative problem-solving.">
-  <meta name="theme-color" content="#0c0c0c">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Abhinav Sai — B.Tech CSE | AI & ML Developer">
-  <meta property="og:description" content="B.Tech CSE student building intelligent software solutions.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abhinav Sai Madapati</title>
+  <meta name="description" content="Abhinav Sai Madapati, AI and ML developer and CSE student at VIT-AP University, Amaravati.">
+  <link rel="canonical" href="https://abhinavsai.com/">
   <meta property="og:type" content="website">
-
-  <!-- Favicon (SVG inline) -->
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%230c0c0c%22 width=%22100%22 height=%22100%22 rx=%2220%22/><text x=%2250%22 y=%2268%22 font-family=%22sans-serif%22 font-size=%2240%22 font-weight=%22700%22 fill=%22%23C8A97E%22 text-anchor=%22middle%22>AS</text></svg>">
-
-  <!-- Fonts -->
+  <meta property="og:url" content="https://abhinavsai.com/">
+  <meta property="og:title" content="Abhinav Sai Madapati, AI and ML developer">
+  <meta property="og:description" content="Agents on the Gemini API, full-stack apps and open source work from VIT-AP.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d7dbe2'/%3E%3Crect x='14' y='14' width='36' height='36' rx='9' fill='%230b57d0'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-weight='700' font-size='17' fill='white'%3EAS%3C/text%3E%3C/svg%3E">
+  <script>
+    try {
+      var th = localStorage.getItem('as-theme');
+      if (th === 'dark' || th === 'light') {
+        document.documentElement.dataset.theme = th;
+      } else {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+    try {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('ld');
+        setTimeout(function () {
+          if (!window.gsap) document.documentElement.classList.remove('ld');
+        }, 4500);
+      }
+    } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abhinav Sai Madapati",
+    "url": "https://abhinavsai.com/",
+    "email": "mailto:hello@abhinavsai.com",
+    "jobTitle": "AI and ML Developer",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "VIT-AP University"
+    },
+    "sameAs": [
+      "https://github.com/abhinavsai2006",
+      "https://www.linkedin.com/in/madapati-abhinav-sai/"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500&display=swap"
-    rel="stylesheet">
-
-  <!-- Styles -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+  <div class="pre" aria-hidden="true">
+    <div class="top"><b>Abhinav Sai Madapati</b><span>AI and ML developer</span></div>
+    <div class="row"><span class="bar"><i id="pbar"></i></span><span class="cnt" id="pcnt">0</span></div>
+  </div>
+  <div class="ring" id="ring" aria-hidden="true"><span id="ringt">View</span></div>
+  <a class="skip" href="#work">Skip to projects</a>
+  <div class="prog" id="prog" aria-hidden="true"></div>
 
-  <!-- ==================== PRELOADER ==================== -->
-  <div class="preloader" id="preloader">
-    <div class="preloader__content">
-      <div class="preloader__counter">
-        <span class="preloader__number" id="preloader-number">0</span>
-        <span class="preloader__percent">%</span>
-      </div>
-      <div class="preloader__bar">
-        <div class="preloader__bar-fill" id="preloader-bar"></div>
-      </div>
-      <span class="preloader__tagline">Loading Experience</span>
-    </div>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="mk" href="#top" data-go><i aria-hidden="true"></i><span>Abhinav Sai<span class="sur"> Madapati</span></span></a>
+    <ul>
+      <li><a href="#work" data-go data-sc>Work</a></li>
+      <li><a href="#journey" data-go data-sc>Journey</a></li>
+      <li><a href="#skills" data-go data-sc>Skills</a></li>
+      <li><a href="#awards" data-go data-sc>Achievements</a></li>
+      <li><a href="#writing" data-go data-sc>Writing</a></li>
+      <li><a href="blog/" data-sc>Blog</a></li>
+      <li><a href="projects/" data-sc>Projects</a></li>
+    </ul>
+    <button class="kbtn" type="button" id="kopen" aria-label="Search the site"><span class="ms" aria-hidden="true">search</span><kbd>Ctrl K</kbd></button>
+    <button class="tbtn" type="button" id="theme" aria-label="Switch to dark mode"><span class="ms" aria-hidden="true">dark_mode</span></button>
+    <a class="chipbtn" href="#contact" data-go>Contact</a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
+  </nav>
+
+  <div class="sheet" id="sheet">
+    <a href="#work" data-go>Work</a>
+    <a href="#journey" data-go>Journey</a>
+    <a href="#skills" data-go>Skills</a>
+    <a href="#awards" data-go>Achievements</a>
+    <a href="#writing" data-go>Writing</a>
+    <a href="blog/">Blog</a>
+    <a href="projects/">Projects</a>
+    <a href="#contact" data-go>Contact</a>
   </div>
 
-  <!-- ==================== CUSTOM CURSOR ==================== -->
-  <div class="cursor" id="cursor">
-    <div class="cursor__circle"></div>
-    <span class="cursor__label"></span>
-  </div>
-  <div class="cursor-dot" id="cursor-dot"></div>
-
-  <!-- ==================== NAVIGATION ==================== -->
-  <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a href="#hero" class="nav__logo" data-magnetic>
-        <span>AS</span>
-      </a>
-      <nav class="nav__links" aria-label="Main navigation">
-        <a href="#about" class="nav__link" data-magnetic>About</a>
-        <a href="#work" class="nav__link" data-magnetic>Featured</a>
-        <a href="#services" class="nav__link" data-magnetic>Skills</a>
-        <a href="blogs" class="nav__link" data-magnetic>Blog</a>
-        <a href="projects" class="nav__link" data-magnetic>All Projects</a>
-        <a href="#contact" class="nav__link nav__link--cta" data-magnetic>Let's Connect</a>
-      </nav>
-      <button class="nav__hamburger" id="nav-hamburger" aria-label="Toggle navigation menu" data-magnetic>
-        <div class="nav__hamburger-lines">
-          <span></span>
-          <span></span>
-        </div>
-      </button>
-    </div>
-  </header>
-
-  <!-- ==================== MOBILE MENU OVERLAY ==================== -->
-  <div class="menu-overlay" id="menu-overlay">
-    <nav class="menu-overlay__nav" aria-label="Mobile navigation">
-      <a href="#about" class="menu-overlay__link" data-index="01">
-        <span>About</span>
-        <svg class="menu-overlay__link-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-            stroke-linejoin="round" />
-        </svg>
-      </a>
-      <a href="#work" class="menu-overlay__link" data-index="02">
-        <span>Featured</span>
-        <svg class="menu-overlay__link-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-            stroke-linejoin="round" />
-        </svg>
-      </a>
-      <a href="#services" class="menu-overlay__link" data-index="03">
-        <span>Skills</span>
-        <svg class="menu-overlay__link-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-            stroke-linejoin="round" />
-        </svg>
-      </a>
-      <a href="#experience" class="menu-overlay__link" data-index="04">
-        <span>Journey</span>
-        <svg class="menu-overlay__link-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-            stroke-linejoin="round" />
-        </svg>
-      </a>
-      <a href="projects" class="menu-overlay__link" data-index="05">
-        <span>All Projects</span>
-        <svg class="menu-overlay__link-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-            stroke-linejoin="round" />
-        </svg>
-      </a>
-      <a href="blogs" class="menu-overlay__link" data-index="06">
-        <span>Blog</span>
-        <svg class="menu-overlay__link-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-            stroke-linejoin="round" />
-        </svg>
-      </a>
-      <a href="#contact" class="menu-overlay__link" data-index="07">
-        <span>Contact</span>
-        <svg class="menu-overlay__link-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-            stroke-linejoin="round" />
-        </svg>
-      </a>
-    </nav>
-    <div class="menu-overlay__footer">
-      <div class="menu-overlay__footer-socials">
-        <a href="https://github.com/abhinavsai2006" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/madapatiabhinav-sai" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <span class="menu-overlay__footer-email">hello@abhinavsai.com</span>
-    </div>
-  </div>
-
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main>
-
-    <!-- ======= HERO ======= -->
-    <section class="hero" id="hero">
-      <canvas class="hero__canvas" id="hero-canvas"></canvas>
-      <div class="hero__content">
-        <div class="hero__label">
-          <span data-animation="fade-up">B.Tech CSE &middot; AI &amp; ML &middot; VIT-AP University</span>
-        </div>
-        <h1 class="hero__title">
-          <div class="hero__title-line" data-animation="reveal">
-            <span>Abhinav</span>
-          </div>
-          <div class="hero__title-line" data-animation="reveal">
-            <span>Sai <em>Madapati</em></span>
-          </div>
-        </h1>
-        <p class="hero__subtitle" data-animation="fade-up">
-          A passionate AI/ML developer building modern, scalable, and impactful intelligent applications.
-        </p>
-        <div class="hero__actions" data-animation="fade-up">
-          <a href="assets/Resume.pdf" download="Madapati_Abhinav_Sai_Resume.pdf" class="btn btn--primary" data-magnetic>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M8 2v9M4 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                stroke-linejoin="round" />
-              <path d="M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-            <span>Download Resume</span>
-          </a>
-          <a href="#work" class="btn btn--outline btn--sm" data-magnetic>
-            <span>View Projects</span>
-          </a>
-        </div>
-      </div>
-      <div class="hero__footer">
-        <div class="hero__meta" data-animation="fade-up">
-          <span class="hero__meta-label">Location</span>
-          <span>Amaravati, Andhra Pradesh</span>
-        </div>
-        <div class="hero__scroll" data-animation="fade-up">
-          <div class="hero__scroll-line"></div>
-          <span>Scroll to explore</span>
-        </div>
-        <div class="hero__meta hero__meta--right" data-animation="fade-up">
-          <span class="hero__meta-label">Status</span>
-          <span><i class="status-dot"></i>Open for internships &amp; collabs</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======= MARQUEE ======= -->
-    <section class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <div class="marquee__content">
-          <span>Python</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Java</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>AI / Machine Learning</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Web Development</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Google Cloud</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Firebase</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Gemini API</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Data Analytics</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Computer Vision</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>TensorFlow</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Problem Solving</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Oracle Cloud</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>React</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>TypeScript</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>HTML / CSS</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>JavaScript</span>
-          <span class="marquee__dot">&#9670;</span>
-        </div>
-        <div class="marquee__content">
-          <span>Python</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Java</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>AI / Machine Learning</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Web Development</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Google Cloud</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Firebase</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Gemini API</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Data Analytics</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Computer Vision</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>TensorFlow</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Problem Solving</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>Oracle Cloud</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>React</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>TypeScript</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>HTML / CSS</span>
-          <span class="marquee__dot">&#9670;</span>
-          <span>JavaScript</span>
-          <span class="marquee__dot">&#9670;</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======= ABOUT ======= -->
-    <section class="about" id="about">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index" data-animation="fade-up">01</span>
-          <span class="section-label" data-animation="fade-up">About Me</span>
-        </div>
-        <div class="about__grid">
-          <div class="about__col-text">
-            <h2 class="about__headline" data-animation="fade-up">
-              A curious mind turning ideas into code and code into impact.
-            </h2>
-            <div class="about__body" data-animation="fade-up">
-              <p>
-                I'm a Computer Science &amp; Engineering student at VIT-AP University, specializing in AI &amp; Machine
-                Learning. With 50+ GitHub repositories spanning Python, TypeScript, and JavaScript — from AI agentic
-                pipelines using Google Gemini to full-stack Firebase platforms — I ship code that solves real problems.
-              </p>
-              <p>
-                AI/ML &amp; Data Analytics Team Member at Google Developer Groups (VIT-AP) for 2025–2026. Oracle Cloud
-                AI Foundations certified. Competed in 3 hackathons — placed Top 15 of 53 teams at HackAura VITaura'25
-                building Qualium AI. Completed 5 Google Cloud tracks via Gen AI Academy 2.0. Always open to internships
-                &amp; collaborations.
-              </p>
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <main>
+        <header class="hero" id="top">
+          <div class="hl" id="hl">
+            <h1 id="h1">Abhinav Sai<br><span class="sur">Madapati</span></h1>
+            <p class="sub" id="sub">AI and ML developer building intelligent apps people actually use. B.Tech CSE (AI &amp; ML) at VIT-AP.</p>
+            <div class="btns" id="hbtns">
+              <a class="btn mag" href="#work" data-go>See the work <span class="ar" aria-hidden="true"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 1.5v12M2 8l5.5 5.5L13 8"/></svg></span></a>
+              <a class="btn ghost mag" href="assets/Resume.pdf">Resume</a>
             </div>
           </div>
-          <div class="about__col-image" data-animation="fade-up">
-            <div class="about__portrait">
-              <div class="about__portrait-inner">
-                <!-- Replace with your actual image: <img src="assets/portrait.jpg" alt="Portrait"> -->
-                <div class="about__portrait-placeholder">
-                  <span>Your Photo</span>
-                  <small>Replace with your image</small>
+
+          <div class="stage" id="stage">
+            <svg viewBox="260 0 680 560" id="chipsvg" aria-hidden="true">
+              <defs>
+                <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".5" stop-color="var(--m2)"/><stop offset=".62" stop-color="var(--m3)"/><stop offset="1" stop-color="var(--m2)"/></linearGradient>
+                <radialGradient id="core" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#8ab4f8"/><stop offset=".45" stop-color="#0b57d0"/><stop offset="1" stop-color="#041e49"/></radialGradient>
+                <radialGradient id="glow"><stop offset="0" stop-color="#4c8df6" stop-opacity=".55"/><stop offset="1" stop-color="#4c8df6" stop-opacity="0"/></radialGradient>
+                <linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <clipPath id="vbc"><rect id="vbr" x="260" y="0" width="680" height="560"/></clipPath>
+                <clipPath id="pk"><rect x="470" y="150" width="260" height="260" rx="54"/></clipPath>
+                <clipPath id="dk"><rect x="525" y="205" width="150" height="150" rx="30"/></clipPath>
+                <pattern id="gridp" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="#fff" stroke-opacity=".12"/></pattern>
+              </defs>
+              <g fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="traces" clip-path="url(#vbc)">
+                <path id="t1" d="M470 215H340L280 155H110"/>
+                <path id="t2" d="M470 345H340L280 405H110"/>
+                <path id="t3" d="M730 215H860L920 155H1090"/>
+                <path id="t4" d="M730 345H860L920 405H1090"/>
+                <path id="t5" d="M560 150V60"/>
+                <path id="t6" d="M640 150V90H700"/>
+                <path id="t7" d="M560 410V500H500"/>
+                <path id="t8" d="M640 410V480"/>
+                <path id="t9" d="M470 280H390"/>
+                <path id="t10" d="M730 280H810"/>
+              </g>
+              <g class="ends" clip-path="url(#vbc)" fill="var(--bg)" stroke="var(--mute)" stroke-width="2">
+                <circle cx="110" cy="155" r="5"/><circle cx="110" cy="405" r="5"/>
+                <circle cx="1090" cy="155" r="5"/><circle cx="1090" cy="405" r="5"/>
+                <circle cx="560" cy="60" r="4"/><circle cx="700" cy="90" r="4"/>
+                <circle cx="500" cy="500" r="4"/><circle cx="640" cy="480" r="4"/>
+                <circle cx="390" cy="280" r="4"/><circle cx="810" cy="280" r="4"/>
+              </g>
+              <g class="pulses" clip-path="url(#vbc)" fill="var(--acc)">
+                <circle r="4" id="p1"/><circle r="4" id="p2"/><circle r="4" id="p3"/><circle r="4" id="p4"/>
+              </g>
+              <ellipse cx="600" cy="468" rx="150" ry="14" fill="#000" opacity=".12" class="shad"/>
+              <circle cx="600" cy="280" r="220" fill="url(#glow)" class="halo"/>
+              <g class="pkg">
+                <g fill="var(--m2)" stroke="var(--mute)" stroke-opacity=".3" id="pins"></g>
+                <rect x="470" y="150" width="260" height="260" rx="54" fill="url(#metal)"/>
+                <rect x="470.5" y="150.5" width="259" height="259" rx="53.5" fill="none" stroke="#fff" stroke-opacity=".8"/>
+                <rect x="482" y="162" width="236" height="236" rx="44" fill="none" stroke="#000" stroke-opacity=".07"/>
+                <g clip-path="url(#pk)"><rect class="sh1" x="300" y="100" width="90" height="380" fill="url(#sheen)" transform="rotate(25 600 280)" opacity=".7"/></g>
+                <g class="die">
+                  <rect x="525" y="205" width="150" height="150" rx="30" fill="url(#core)"/>
+                  <g clip-path="url(#dk)">
+                    <rect x="525" y="205" width="150" height="150" fill="url(#gridp)"/>
+                    <circle cx="600" cy="280" r="34" fill="#8ab4f8" opacity=".35" class="beat"/>
+                  </g>
+                  <text x="600" y="292" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="600" font-size="34" fill="#fff" letter-spacing="-1">AS</text>
+                  <text x="600" y="336" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#fff" fill-opacity=".7" letter-spacing="2">AI &middot; ML &middot; 2026</text>
+                </g>
+              </g>
+            </svg>
+            <div class="tags" id="tags">
+              <button type="button" class="tag" data-t="1" data-go-to="#work" style="left:2.9%;top:27.7%">Gemini API<em>See the projects</em></button>
+              <button type="button" class="tag" data-t="2" data-go-to="#work" style="left:2.9%;top:72.3%">Computer vision<em>See the projects</em></button>
+              <button type="button" class="tag r" data-t="3" data-go-to="#skills" style="left:97.1%;top:27.7%">TensorFlow<em>See all skills</em></button>
+              <button type="button" class="tag r" data-t="4" data-go-to="#work" style="left:97.1%;top:72.3%">NLP<em>Sentiment Analysis</em></button>
+            </div>
+          </div>
+        </header>
+
+        <div class="pmq" aria-hidden="true"><div class="t" id="pmq"></div></div>
+
+        <section class="nums" aria-label="Numbers">
+          <div class="wrap ng">
+            <div class="n"><b data-to="50" data-suf="+">50+</b><span>GitHub repositories in Python, TypeScript and JavaScript</span></div>
+            <div class="n"><b data-to="19">19</b><span>Certifications, from Oracle to Google Cloud</span></div>
+            <div class="n"><b data-to="15" data-pre="Top ">Top 15</b><span>of 53 teams at HackAura, VITaura'25</span></div>
+            <div class="n"><b data-to="30">30</b><span>Pull requests, top contributor in the GDG open source challenge</span></div>
+          </div>
+        </section>
+
+        <section class="stmt wrap" id="about">
+          <p id="stmt">I'm a computer science student at VIT-AP who likes AI that leaves the notebook. An agent on the Gemini API. A QR laundry system for my hostel. A career advisor. A sentiment model I'm now writing a paper about.</p>
+        </section>
+
+        <section class="sec work" id="work">
+          <div class="hpin">
+            <div class="wrap">
+              <div class="sh"><h2 class="sp">Selected work</h2><p>Six projects from the last two years. Every one of them is open on GitHub.</p></div>
+            </div>
+            <div class="grid" id="grid"></div>
+            <div class="reelbar" aria-hidden="true"><i id="reeli"></i></div>
+            <div class="wrap more"><a class="btn ghost mag" href="projects/">All projects</a></div>
+          </div>
+        </section>
+
+        <section class="wk" id="workon">
+          <div class="flood" aria-hidden="true"></div>
+          <div class="wrap">
+            <div class="sh"><h2 class="sp">What I work <span class="it">on</span></h2><p>Three disciplines across most of what I ship.</p></div>
+            <div class="wkc">
+              <div>
+                <h3>AI and machine learning</h3>
+                <p>Models for vision, language and structured retrieval, evaluated with clear metrics.</p>
+                <ul>
+                  <li>PyTorch, TensorFlow &amp; Keras</li>
+                  <li>YOLO &amp; OpenCV detection</li>
+                  <li>Transformers, HuggingFace &amp; RAG</li>
+                  <li>Generative AI &amp; prompt systems</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Product engineering</h3>
+                <p>Full-stack interfaces and type-safe APIs from database schema to final UI.</p>
+                <ul>
+                  <li>React, Next.js &amp; TypeScript</li>
+                  <li>FastAPI, Node.js &amp; Express</li>
+                  <li>PostgreSQL, MongoDB &amp; Firebase</li>
+                  <li>Tailwind CSS &amp; REST APIs</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Cloud and leadership</h3>
+                <p>Production deploys, cloud certifications and open-source community work.</p>
+                <ul>
+                  <li>Docker, Vercel &amp; CI/CD</li>
+                  <li>Oracle Cloud AI &amp; Google Cloud</li>
+                  <li>Hedera (HCDA &amp; HCF)</li>
+                  <li>GDGoC VIT-AP AI/ML team</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="band stk" id="builder">
+          <div class="wrap">
+            <h2 class="big bld" aria-label="Builder"><span class="fillt">BUILDER</span><span class="ol" aria-hidden="true">BUILDER</span></h2>
+            <div class="row">
+              <p>Keeping systems running cleanly long after the hackathon demo ends.</p>
+              <div class="meta">Top Contributor #1 (30 PRs) in the GDGoC VIT-AP Open Source Challenge, Top 15 of 53 teams at HackAura VITaura'25 building Qualium AI, and 2nd Place in ElectroQuest.<br><a href="#writing" data-go>Read engineering notes &amp; write-ups</a></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" id="journey" style="border-radius:40px 40px 0 0;margin-top:-40px;position:relative;z-index:20">
+          <div class="wrap">
+            <div class="sh"><h2 class="sp">Journey</h2><p>Two internships, a Google Developer Groups team, and campus clubs.</p></div>
+            <div class="tlw"><div class="rail"><i id="rail"></i></div><div id="jobs"></div></div>
+            <div class="edu" id="edu"></div>
+          </div>
+        </section>
+
+        <section class="sec" id="skills" style="background:var(--bg2)">
+          <div class="wrap">
+            <div class="sh"><h2 class="sp">Skills</h2><p>What I reach for, grouped by the kind of work.</p></div>
+            <div class="sk" id="sk"></div>
+          </div>
+          <div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+        </section>
+
+        <section class="sec" id="awards">
+          <div class="wrap">
+            <div class="sh"><h2 class="sp">Achievements</h2><p>Hackathons, open source and selections.</p></div>
+            <div class="bento" id="bento"></div>
+          </div>
+        </section>
+
+        <section class="sec" id="certs" style="padding-top:0">
+          <div class="wrap">
+            <div class="cwrap">
+              <div class="sh" id="certh"><h2 class="sp">Certifications</h2><p>Nineteen credentials, newest first.</p></div>
+              <ul class="certs" id="certl"></ul>
+            </div>
+            <div class="more"><button class="btn ghost" type="button" id="certbtn" aria-expanded="false" aria-controls="certl">Show all 19</button></div>
+          </div>
+        </section>
+
+        <section class="sec" id="writing" style="padding-top:0">
+          <div class="wrap">
+            <div class="sh"><h2 class="sp">Writing</h2><p>Notes from builds and courses, plus one paper in progress.</p></div>
+            <div class="rows" id="rows"></div>
+            <div class="more"><a class="btn ghost mag" href="blog/">All writing</a></div>
+          </div>
+        </section>
+
+        <section class="ct" id="contact">
+          <div class="glow" aria-hidden="true"></div>
+          <div class="wrap">
+            <h2 class="sp big2">Have a hard problem? <span class="it">Send it.</span></h2>
+            <div class="cgrid">
+              <div>
+                <div class="inbox">
+                  <button class="mag" type="button" id="copy">Copy<br>email</button>
+                  <div><small>Direct inbox</small><a href="mailto:hello@abhinavsai.com" id="mail">hello@abhinavsai.com</a></div>
                 </div>
+                <form class="form" id="cform" novalidate>
+                  <div class="two">
+                    <div class="f"><label for="fn">Name</label><input id="fn" name="name" autocomplete="name" placeholder="Your name" required></div>
+                    <div class="f"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" placeholder="you@email.com" required></div>
+                  </div>
+                  <div class="f"><label for="fm">Message</label><textarea id="fm" name="message" placeholder="Role, internship, or project idea" required></textarea></div>
+                  <div class="send"><button class="btn" type="submit">Send message</button><span>Open for SWE and AI/ML internships.</span></div>
+                  <p class="err" id="ferr" role="alert"></p>
+                </form>
               </div>
-              <div class="about__portrait-accent"></div>
-            </div>
-          </div>
-        </div>
-        <div class="about__stats">
-          <div class="stat" data-animation="fade-up">
-            <div class="stat__value">
-              <span class="stat__number" data-count="50">0</span><span class="stat__suffix">+</span>
-            </div>
-            <span class="stat__label">GitHub Repos</span>
-          </div>
-          <div class="stat" data-animation="fade-up">
-            <div class="stat__value">
-              <span class="stat__number" data-count="3">0</span>
-            </div>
-            <span class="stat__label">Hackathons</span>
-          </div>
-          <div class="stat" data-animation="fade-up">
-            <div class="stat__value">
-              <span class="stat__number" data-count="18">0</span><span class="stat__suffix">+</span>
-            </div>
-            <span class="stat__label">Certifications</span>
-          </div>
-          <div class="stat" data-animation="fade-up">
-            <div class="stat__value">
-              <span class="stat__number" data-count="834">0</span><span class="stat__suffix">+</span>
-            </div>
-            <span class="stat__label">LinkedIn Followers</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======= WORK / PROJECTS ======= -->
-    <section class="work" id="work">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index" data-animation="fade-up">02</span>
-          <span class="section-label" data-animation="fade-up">Featured Projects</span>
-        </div>
-        <h2 class="work__headline" data-animation="fade-up">
-          Things I've<br>built &amp; shipped
-        </h2>
-        <div class="work__list">
-          <a href="https://github.com/abhinavsai2006/Quallium-Ai" target="_blank" rel="noopener" class="work__item"
-            data-animation="fade-up" data-cursor-label="View">
-            <span class="work__item-index">01</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">Quallium AI</h3>
-              <span class="work__item-tags">AI Platform &middot; CSS &middot; MIT License</span>
-            </div>
-            <span class="work__item-year">2026</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </a>
-          <a href="https://github.com/abhinavsai2006/EduVision-X" target="_blank" rel="noopener" class="work__item"
-            data-animation="fade-up" data-cursor-label="View">
-            <span class="work__item-index">02</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">EduVision-X</h3>
-              <span class="work__item-tags">Education Tech &middot; TypeScript &middot; &#9733; 1</span>
-            </div>
-            <span class="work__item-year">2026</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </a>
-          <a href="https://github.com/abhinavsai2006/Code-vision" target="_blank" rel="noopener" class="work__item"
-            data-animation="fade-up" data-cursor-label="View">
-            <span class="work__item-index">03</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">Code Vision</h3>
-              <span class="work__item-tags">Developer Tool &middot; JavaScript</span>
-            </div>
-            <span class="work__item-year">2026</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </a>
-          <a href="https://github.com/abhinavsai2006/Sentiment-Analysis" target="_blank" rel="noopener"
-            class="work__item" data-animation="fade-up" data-cursor-label="View">
-            <span class="work__item-index">04</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">Sentiment Analysis</h3>
-              <span class="work__item-tags">NLP &middot; Python &middot; Machine Learning</span>
-            </div>
-            <span class="work__item-year">2026</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </a>
-          <a href="https://github.com/abhinavsai2006" target="_blank" rel="noopener" class="work__item"
-            data-animation="fade-up" data-cursor-label="View">
-            <span class="work__item-index">05</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">Qualium AI</h3>
-              <span class="work__item-tags">AI Agent &middot; Gemini API &middot; Computer Vision &middot; Top
-                15/53</span>
-            </div>
-            <span class="work__item-year">2025</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </a>
-          <a href="https://github.com/abhinavsai2006/LaundryHub" target="_blank" rel="noopener" class="work__item"
-            data-animation="fade-up" data-cursor-label="View">
-            <span class="work__item-index">06</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">LaundryHub</h3>
-              <span class="work__item-tags">Full Stack App &middot; TypeScript</span>
-            </div>
-            <span class="work__item-year">2025</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </a>
-          <a href="https://github.com/abhinavsai2006/CricketConnect-Pro" target="_blank" rel="noopener"
-            class="work__item" data-animation="fade-up" data-cursor-label="View">
-            <span class="work__item-index">07</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">CricketConnect Pro</h3>
-              <span class="work__item-tags">Sports Platform &middot; TypeScript &middot; MIT</span>
-            </div>
-            <span class="work__item-year">2025</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </a>
-          <a href="https://github.com/abhinavsai2006/ultimate-career-ai" target="_blank" rel="noopener"
-            class="work__item" data-animation="fade-up" data-cursor-label="View">
-            <span class="work__item-index">08</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">Ultimate Career AI</h3>
-              <span class="work__item-tags">AI Career Advisor &middot; JavaScript</span>
-            </div>
-            <span class="work__item-year">2025</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="work__cta" data-animation="fade-up">
-          <a href="projects/index.html" class="btn btn--outline" data-magnetic>
-            <span>Explore All Projects (GitHub Live Sync) &rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======= SKILLS ======= -->
-    <section class="services" id="services">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index" data-animation="fade-up">03</span>
-          <span class="section-label" data-animation="fade-up">Skills &amp; Expertise</span>
-        </div>
-        <h2 class="services__headline" data-animation="fade-up">
-          What I bring<br>to the table
-        </h2>
-        <div class="services__grid">
-          <div class="service-card">
-            <div class="service-card__header">
-              <span class="service-card__index">01</span>
-              <div class="service-card__icon">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                  <path d="M10 24l6-8 6 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                  <circle cx="16" cy="11" r="5" stroke="currentColor" stroke-width="1.5" />
-                </svg>
+              <div class="lc" id="lc">
+                <a href="mailto:hello@abhinavsai.com"><span class="top">01 / Email<i>&#8599;</i></span><span><b>Write directly</b><span class="d">hello@abhinavsai.com</span></span></a>
+                <a href="assets/Resume.pdf"><span class="top">02 / CV<i>&#8595;</i></span><span><b>Resume (PDF)</b><span class="d">Education, internships and stack</span></span></a>
+                <a href="projects/"><span class="top">03 / Catalog<i>&#8594;</i></span><span><b>All projects</b><span class="d">Live GitHub sync and filters</span></span></a>
+                <a href="blog/"><span class="top">04 / Notes<i>&#8594;</i></span><span><b>Technical blog</b><span class="d">AI, hackathons and Hedera notes</span></span></a>
+                <a href="https://github.com/abhinavsai2006" target="_blank" rel="noopener noreferrer"><span class="top">05 / Code<i>&#8599;</i></span><span><b>GitHub</b><span class="d">github.com/abhinavsai2006</span></span></a>
+                <a href="https://www.linkedin.com/in/madapati-abhinav-sai" target="_blank" rel="noopener noreferrer"><span class="top">06 / Network<i>&#8599;</i></span><span><b>LinkedIn</b><span class="d">in/madapati-abhinav-sai</span></span></a>
               </div>
             </div>
-            <h3 class="service-card__title">AI &amp; Machine Learning</h3>
-            <p class="service-card__desc">Building real AI systems — Qualium AI agentic pipeline with Gemini API,
-              sentiment analysis CNNs, image classifiers. Oracle Certified AI Foundations Associate. Gen AI Academy 2.0
-              graduate.</p>
-            <div class="service-card__tags">
-              <span>TensorFlow</span>
-              <span>Gemini API</span>
-              <span>Computer Vision</span>
-              <span>NLP</span>
-              <span>Google Cloud</span>
-            </div>
+            <footer>
+              <span>&#169; 2026 Madapati Abhinav Sai</span>
+              <span>Amaravati, Andhra Pradesh &#183; <span class="clock" id="clock"></span></span>
+              <span><button type="button" class="tlink" id="theme2">Light mode</button> &#160;&#160; <button type="button" class="tlink" id="up">Back to top &#8593;</button></span>
+            </footer>
           </div>
-          <div class="service-card">
-            <div class="service-card__header">
-              <span class="service-card__index">02</span>
-              <div class="service-card__icon">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                  <path d="M12 20l-4-4 4-4M20 12l4 4-4 4" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M17 8l-2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                </svg>
-              </div>
-            </div>
-            <h3 class="service-card__title">Programming &amp; Backend</h3>
-            <p class="service-card__desc">50+ repos and counting. Python, Java, TypeScript — from terminal-based AI
-              agents to full-stack platforms. Clean logic, efficient algorithms.</p>
-            <div class="service-card__tags">
-              <span>Python</span>
-              <span>Java</span>
-              <span>TypeScript</span>
-              <span>Node.js</span>
-              <span>DSA</span>
-            </div>
-          </div>
-          <div class="service-card">
-            <div class="service-card__header">
-              <span class="service-card__index">03</span>
-              <div class="service-card__icon">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                  <rect x="6" y="6" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5" />
-                  <path d="M6 14h20" stroke="currentColor" stroke-width="1.5" />
-                  <circle cx="11" cy="10" r="1.5" fill="currentColor" />
-                  <circle cx="16" cy="10" r="1.5" fill="currentColor" />
-                </svg>
-              </div>
-            </div>
-            <h3 class="service-card__title">Web &amp; Full Stack</h3>
-            <p class="service-card__desc">From LaundryHub (QR-based Firebase platform, TechSprint Round 2) to
-              CricketConnect Pro — shipping real products with modern web technologies and immersive 3D experiences.</p>
-            <div class="service-card__tags">
-              <span>React / Next.js</span>
-              <span>Firebase</span>
-              <span>JavaScript</span>
-              <span>Three.js</span>
-              <span>GSAP</span>
-            </div>
-          </div>
-          <div class="service-card">
-            <div class="service-card__header">
-              <span class="service-card__index">04</span>
-              <div class="service-card__icon">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                  <path d="M16 6l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" stroke="currentColor" stroke-width="1.5"
-                    stroke-linejoin="round" />
-                </svg>
-              </div>
-            </div>
-            <h3 class="service-card__title">Cloud &amp; Leadership</h3>
-            <p class="service-card__desc">Oracle Cloud certified. GDG AI/ML &amp; Data Analytics team (2025–2026). 5
-              Google Cloud tracks mastered. Wadhwani entrepreneurship graduate. 4 hackathons competed — Top 15 finish.
-            </p>
-            <div class="service-card__tags">
-              <span>Google Cloud</span>
-              <span>GDG VIT-AP</span>
-              <span>Oracle Cloud</span>
-              <span>Firebase</span>
-              <span>Git / GitHub</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Skills Icons Grid -->
-        <div class="skills-icons" data-animation="fade-up">
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python"
-              loading="lazy">
-            <span>Python</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java"
-              loading="lazy">
-            <span>Java</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
-              alt="JavaScript" loading="lazy">
-            <span>JavaScript</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
-              alt="TypeScript" loading="lazy">
-            <span>TypeScript</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React"
-              loading="lazy">
-            <span>React</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg"
-              alt="Next.js" loading="lazy">
-            <span>Next.js</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
-              alt="Node.js" loading="lazy">
-            <span>Node.js</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg"
-              alt="TensorFlow" loading="lazy">
-            <span>TensorFlow</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg"
-              alt="Firebase" loading="lazy">
-            <span>Firebase</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg"
-              alt="Google Cloud" loading="lazy">
-            <span>Google Cloud</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker"
-              loading="lazy">
-            <span>Docker</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git"
-              loading="lazy">
-            <span>Git</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5"
-              loading="lazy">
-            <span>HTML5</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3"
-              loading="lazy">
-            <span>CSS3</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg"
-              alt="Three.js" loading="lazy">
-            <span>Three.js</span>
-          </div>
-          <div class="skills-icons__item">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/oracle/oracle-original.svg"
-              alt="Oracle Cloud" loading="lazy">
-            <span>Oracle</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-    <!-- ======= EXPERIENCE & JOURNEY ======= -->
-    <section class="work" id="experience" style="padding-top: 0;">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index" data-animation="fade-up">04</span>
-          <span class="section-label" data-animation="fade-up">Experience &amp; Journey</span>
-        </div>
-        <h2 class="work__headline" data-animation="fade-up">
-          Where I've<br>been building &amp; working
-        </h2>
-
-        <!-- Subheading: Experience & Internships -->
-        <h3 class="work__subheading" data-animation="fade-up"
-          style="font-family: var(--f-accent); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.15em; color: var(--c-accent); margin-bottom: var(--space-md); margin-top: var(--space-md);">
-          Work Experience &amp; Internships
-        </h3>
-        <div class="work__list" style="margin-bottom: var(--space-xl);">
-          <div class="work__item" data-animation="fade-up">
-            <span class="work__item-index">01</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">Web Development Intern</h3>
-              <span class="work__item-tags">Labmentix &middot; Remote &middot; Internship</span>
-            </div>
-            <span class="work__item-year">Jun 2026 — Present</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </div>
-          <div class="work__item" data-animation="fade-up">
-            <span class="work__item-index">02</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">AI &amp; Prompt Engineering Intern</h3>
-              <span class="work__item-tags">VaultofCodes &middot; Remote &middot; Internship</span>
-            </div>
-            <span class="work__item-year">Jun 2026 — Present</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </div>
-          <div class="work__item" data-animation="fade-up">
-            <span class="work__item-index">03</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">AI/ML &amp; Data Analytics Team Member</h3>
-              <span class="work__item-tags">Google Developer Groups (GDG), VIT-AP &middot; Amaravati</span>
-            </div>
-            <span class="work__item-year">Mar 2026 — Present</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </div>
-          <div class="work__item" data-animation="fade-up">
-            <span class="work__item-index">04</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">Event Management Team Member</h3>
-              <span class="work__item-tags">Sanskriti Club, VIT-AP</span>
-            </div>
-            <span class="work__item-year">Feb 2026 — Present</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </div>
-          <div class="work__item" data-animation="fade-up">
-            <span class="work__item-index">05</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">Member</h3>
-              <span class="work__item-tags">IEEE VIT-AP Student Branch</span>
-            </div>
-            <span class="work__item-year">Jul 2025 — Dec 2025</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- Subheading: Research & Publications -->
-        <h3 class="work__subheading" data-animation="fade-up"
-          style="font-family: var(--f-accent); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.15em; color: var(--c-accent); margin-bottom: var(--space-md);">
-          Research &amp; Publications
-        </h3>
-        <div class="work__list" style="margin-bottom: var(--space-xl);">
-          <div class="work__item" data-animation="fade-up">
-            <span class="work__item-index">01</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">&ldquo;A Hybrid Multi-Domain Sentiment Analysis Framework Using Machine
-                Learning, Deep Learning, and Transformer Models&rdquo;</h3>
-              <span class="work__item-tags">Research Paper &middot; Machine Learning &amp; NLP</span>
-            </div>
-            <span class="work__item-year" style="color: var(--c-accent); font-weight: 500;">In Preparation</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- Subheading: Education -->
-        <h3 class="work__subheading" id="education" data-animation="fade-up"
-          style="font-family: var(--f-accent); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.15em; color: var(--c-accent); margin-bottom: var(--space-md);">
-          Education
-        </h3>
-        <div class="work__list">
-          <div class="work__item" data-animation="fade-up">
-            <span class="work__item-index">01</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">VIT-AP University</h3>
-              <span class="work__item-tags">B.Tech CSE &middot; AI &amp; ML Specialization</span>
-            </div>
-            <span class="work__item-year">2024 — 2028</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </div>
-          <div class="work__item" data-animation="fade-up">
-            <span class="work__item-index">02</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">Narayana Junior College</h3>
-              <span class="work__item-tags">Intermediate &middot; MPC</span>
-            </div>
-            <span class="work__item-year">2022 — 2024</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </div>
-          <div class="work__item" data-animation="fade-up">
-            <span class="work__item-index">03</span>
-            <div class="work__item-details">
-              <h3 class="work__item-title">Sri Chaitanya Techno School</h3>
-              <span class="work__item-tags">10th Standard &middot; Secondary Education</span>
-            </div>
-            <span class="work__item-year">2019 — 2020</span>
-            <div class="work__item-arrow">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======= CERTIFICATIONS ======= -->
-    <section class="creds" id="certifications">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index" data-animation="fade-up">05</span>
-          <span class="section-label" data-animation="fade-up">Certifications</span>
-        </div>
-        <div class="creds__top-row" data-animation="fade-up">
-          <h2 class="creds__headline">
-            Validated<br>&amp; verified
-          </h2>
-          <p class="creds__count"><span class="creds__count-num">19</span> Credentials</p>
-        </div>
-      </div>
-
-      <!-- Horizontal scroll gallery — breaks out of container -->
-      <div class="creds__track" data-animation="fade-up">
-        <div class="creds__scroll">
-          <!-- ═══ TIER 1: Industry Vendor Certifications ═══ -->
-
-          <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=D8C5089FE4738285C2F9F12B7B5CE310F8EF26F22BE706A0BC558A6F0FDC3234"
-            target="_blank" rel="noopener noreferrer" class="cred-card cred-card--featured">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">O</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">Oracle</span>
-              <h3 class="cred-card__title">Oracle Cloud Infrastructure 2025 &mdash; Certified AI Foundations Associate
-              </h3>
-              <span class="cred-card__tag">AI &middot; Cloud</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Sep 2025</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://certs.hashgraphdev.com/df71332f-1c58-4d75-9e46-f996d2d9fd70.pdf" target="_blank"
-            rel="noopener noreferrer" class="cred-card cred-card--featured">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">H</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">The Hashgraph Association</span>
-              <h3 class="cred-card__title">Hedera Certified Developer Associate (HCDA)</h3>
-              <span class="cred-card__tag">Blockchain &middot; Web3 &middot; Hedera</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jun 2026</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://certs.hashgraphdev.com/6f0cdcd6-358c-4864-b350-035a70bf7f3c.pdf" target="_blank"
-            rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">H</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">The Hashgraph Association</span>
-              <h3 class="cred-card__title">Hedera Certified Foundation (HCF)</h3>
-              <span class="cred-card__tag">Blockchain &middot; Distributed Ledger &middot; Hashgraph</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jun 2026</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <!-- ═══ TIER 2: Big Tech (Microsoft & Google) ═══ -->
-
-          <a href="https://www.linkedin.com/learning/certificates/dc6e94c7869604ee067b5519cae1deea6d272bbb81d052610ddb88c129d0695a"
-            target="_blank" rel="noopener noreferrer" class="cred-card cred-card--featured">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">M</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">Microsoft &amp; LinkedIn Learning</span>
-              <h3 class="cred-card__title">Career Essentials in Generative AI</h3>
-              <span class="cred-card__tag">GenAI &middot; Responsible AI &middot; Copilot</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jul 2026</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://www.linkedin.com/in/madapati-abhinav-sai/" target="_blank" rel="noopener noreferrer"
-            class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">G</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">Google Cloud &middot; Hack2Skill</span>
-              <h3 class="cred-card__title">Gen AI Academy 2.0 &mdash; 5 Cloud Tracks</h3>
-              <span class="cred-card__tag">Google Cloud &middot; AI/ML &middot; DevOps</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jan 2026</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://www.coursera.org/account/accomplishments/verify/752AZKHZUYEJ" target="_blank"
-            rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">G</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">Google</span>
-              <h3 class="cred-card__title">Foundations of Project Management</h3>
-              <span class="cred-card__tag">Management</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Aug 2025</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <!-- ═══ TIER 3: University / Academic ═══ -->
-
-          <a href="https://www.coursera.org/account/accomplishments/verify/ULJNLL66445Z" target="_blank"
-            rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">P</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">University of Pennsylvania</span>
-              <h3 class="cred-card__title">Introduction to Python Programming</h3>
-              <span class="cred-card__tag">Python</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jan 2026</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://www.coursera.org/account/accomplishments/verify/VWU5SSNKXJ5A" target="_blank"
-            rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">J</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">Board Infinity</span>
-              <h3 class="cred-card__title">Fundamentals of Java Programming</h3>
-              <span class="cred-card__tag">Java</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Aug 2025</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <!-- ═══ TIER 4: Industry Simulation ═══ -->
-
-          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_jbSxScY2PuRvTLye4_1752737253245_completion_certificate.pdf"
-            target="_blank" rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">D</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">Deloitte &middot; Forage</span>
-              <h3 class="cred-card__title">Data Analytics Job Simulation</h3>
-              <span class="cred-card__tag">Data Analytics</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jul 2025</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <!-- ═══ TIER 5: Bootcamps / Events / Participation ═══ -->
-
-          <a href="https://www.linkedin.com/in/madapati-abhinav-sai/details/certifications/" target="_blank"
-            rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">G</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">Google for Developers &middot; Hack2Skill</span>
-              <h3 class="cred-card__title">Build with AI Bootcamp</h3>
-              <span class="cred-card__tag">AI &middot; Prompt Engineering &middot; Google</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jun 2026</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://www.linkedin.com/in/madapati-abhinav-sai/" target="_blank" rel="noopener noreferrer"
-            class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">W</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">Wadhwani Foundation</span>
-              <h3 class="cred-card__title">Ignite India &mdash; Entrepreneurship Program</h3>
-              <span class="cred-card__tag">Entrepreneurship &middot; Leadership</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Nov 2025</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://credsverse.com/credentials/04cb2d7c-8c45-4686-8751-56b1827dad90" target="_blank"
-            rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">G</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">Google Developers Group</span>
-              <h3 class="cred-card__title">TechSprint</h3>
-              <span class="cred-card__tag">Hackathon</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jan 2026</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <!-- ═══ TIER 6: Online Learning Platforms ═══ -->
-
-          <a href="https://www.linkedin.com/learning/certificates/2938810860848caa4cb1aea7e098d5a2ff929592aa4339bf3ee67595bbcde945"
-            target="_blank" rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">L</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">LinkedIn Learning</span>
-              <h3 class="cred-card__title">Ethics in the Age of Generative AI</h3>
-              <span class="cred-card__tag">AI Ethics &middot; Responsible AI</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jul 2026</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://www.linkedin.com/learning/certificates/4a88049510418eedd20f63b8ba0c985665da2cc64d1a60b4e4ba101e7fde4a84"
-            target="_blank" rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">L</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">LinkedIn Learning</span>
-              <h3 class="cred-card__title">Everyday AI Concepts</h3>
-              <span class="cred-card__tag">AI Concepts &middot; Artificial Intelligence</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jul 2026</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://www.linkedin.com/learning/certificates/d80f10a999765d220abb64a76d8960c28cc055575400d36b7e65349337f45a69"
-            target="_blank" rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">M</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">LinkedIn Learning</span>
-              <h3 class="cred-card__title">Learning Microsoft 365 Copilot for Work</h3>
-              <span class="cred-card__tag">Microsoft Copilot &middot; AI for Business</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jun 2026</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://www.linkedin.com/learning/certificates/f1809449422e44d6b0ef426eb307a2c17970a9d4eba3dca7d55cccd4359cace6"
-            target="_blank" rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">L</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">LinkedIn Learning</span>
-              <h3 class="cred-card__title">Your Top AI Questions Answered: AI Literacy</h3>
-              <span class="cred-card__tag">AI Literacy &middot; GenAI</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jun 2026</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://www.linkedin.com/learning/certificates/aca420e2967a05b564d3ab31ab95a3af1b76f41ebf2e55450cca9ca511ad391f"
-            target="_blank" rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">L</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">LinkedIn Learning</span>
-              <h3 class="cred-card__title">What Is Generative AI?</h3>
-              <span class="cred-card__tag">Generative AI &middot; AI Tools</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Jun 2026</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=dc9d1b4e-4d0f-421a-9b4e-45918be8e320&"
-            target="_blank" rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">M</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">MathWorks</span>
-              <h3 class="cred-card__title">Matlab Onramp</h3>
-              <span class="cred-card__tag">MATLAB</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">May 2025</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-
-          <a href="https://www.udemy.com/certificate/UC-64c6623b-1d52-4ec6-b4cd-f2dd0e0dac4e/" target="_blank"
-            rel="noopener noreferrer" class="cred-card">
-            <div class="cred-card__accent"></div>
-            <span class="cred-card__mono">C</span>
-            <div class="cred-card__content">
-              <span class="cred-card__org">Udemy</span>
-              <h3 class="cred-card__title">C Programming For Absolute Beginners</h3>
-              <span class="cred-card__tag">C</span>
-            </div>
-            <div class="cred-card__foot">
-              <span class="cred-card__date">Apr 2025</span>
-              <span class="cred-card__link">Verify &nearr;</span>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="creds__footer" data-animation="fade-up">
-          <span class="creds__drag-hint">Scroll to explore &darr;</span>
-          <a href="https://www.linkedin.com/in/madapati-abhinav-sai/" target="_blank" rel="noopener noreferrer"
-            class="creds__linkedin">
-            View all on LinkedIn
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
-              <path d="M6 14L14 6M14 6H6M14 6V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======= ACHIEVEMENTS ======= -->
-    <section class="achievements" id="achievements">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index" data-animation="fade-up">06</span>
-          <span class="section-label" data-animation="fade-up">Achievements</span>
-        </div>
-        <h2 class="achievements__headline" data-animation="fade-up">
-          Milestones<br>&amp; highlights
-        </h2>
-        <div class="achievements__bento">
-
-          <div class="ach" data-animation="fade-up">
-            <div class="ach__bar"></div>
-            <div class="ach__body">
-              <span class="ach__idx">01</span>
-              <h3 class="ach__title">HackAura Top 15 Finalist</h3>
-              <p class="ach__desc">Built Qualium AI &mdash; an AI agent for city issue management using Google Gemini
-                API, computer vision, and smart routing. Placed Top 15 out of 53 teams at VITaura'25, VIT-AP's flagship
-                hackathon.</p>
-            </div>
-          </div>
-
-          <div class="ach" data-animation="fade-up">
-            <div class="ach__bar"></div>
-            <div class="ach__body">
-              <span class="ach__idx">02</span>
-              <h3 class="ach__title">GDG AI/ML &amp; Data Analytics Team</h3>
-              <p class="ach__desc">Selected as AI/ML &amp; Data Analytics Team member at Google Developer Groups, VIT-AP
-                for the academic year 2025&ndash;2026. Organizing tech events and building the developer community.</p>
-            </div>
-          </div>
-
-          <div class="ach" data-animation="fade-up">
-            <div class="ach__bar"></div>
-            <div class="ach__body">
-              <span class="ach__idx">03</span>
-              <h3 class="ach__title">Gen AI Academy 2.0 &mdash; 5 Tracks</h3>
-              <p class="ach__desc">Completed all 5 Google Cloud tracks via Hack2Skill &mdash; Networking, DevOps, Data
-                Engineering, Cloud Security, and AI/ML with hands-on labs and real-world systems.</p>
-            </div>
-          </div>
-
-          <div class="ach" data-animation="fade-up">
-            <div class="ach__bar"></div>
-            <div class="ach__body">
-              <span class="ach__idx">04</span>
-              <h3 class="ach__title">TechSprint Round 2 Qualifier</h3>
-              <p class="ach__desc">Built LaundryHub &mdash; a QR-based hostel laundry system with Firebase, role-based
-                dashboards, and real-time tracking. Prototype selected for the second round at GDG TechSprint '25.</p>
-            </div>
-          </div>
-
-          <div class="ach" data-animation="fade-up">
-            <div class="ach__bar"></div>
-            <div class="ach__body">
-              <span class="ach__idx">05</span>
-              <h3 class="ach__title">Oracle AI Certified</h3>
-              <p class="ach__desc">Oracle Cloud Infrastructure 2025 &mdash; AI Foundations Associate. Validated
-                expertise in AI services, machine learning, and cloud architecture.</p>
-            </div>
-          </div>
-
-          <div class="ach" data-animation="fade-up">
-            <div class="ach__bar"></div>
-            <div class="ach__body">
-              <span class="ach__idx">06</span>
-              <h3 class="ach__title">IIT Hyderabad AI Workshop</h3>
-              <p class="ach__desc">Completed 2-day interactive Generative AI Workshop at Elan &amp; &eta;Vision, IIT
-                Hyderabad &mdash; hands-on AI model development, creativity automation, and real-world ML applications.
-              </p>
-            </div>
-          </div>
-
-          <div class="ach" data-animation="fade-up">
-            <div class="ach__bar"></div>
-            <div class="ach__body">
-              <span class="ach__idx">07</span>
-              <h3 class="ach__title">1st Place &mdash; Git &amp; GitHub Open Source Challenge</h3>
-              <p class="ach__desc">Recognized as Top Contributor by GDG On Campus VIT-AP with 30 pull requests and
-                invited to the Meet &amp; Greet 2026 for contributor recognition.</p>
-            </div>
-          </div>
-
-          <div class="ach" data-animation="fade-up">
-            <div class="ach__bar"></div>
-            <div class="ach__body">
-              <span class="ach__idx">08</span>
-              <h3 class="ach__title">2nd Place &mdash; ElectroQuest (IETE)</h3>
-              <p class="ach__desc">Secured 2nd place in ElectroQuest, an ECE-focused technical event conducted by IETE,
-                demonstrating strong performance in electronics-oriented problem solving.</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ======= BLOG / INSIGHTS ======= -->
-    <section class="blog" id="blog">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index" data-animation="fade-up">07</span>
-          <span class="section-label" data-animation="fade-up">Insights / Blog</span>
-        </div>
-        <h2 class="blog__headline" data-animation="fade-up">
-          Thoughts &amp;<br>learnings
-        </h2>
-        <div class="blog__list">
-
-          <article class="blog-row" onclick="window.location.href='blog/index.html'" style="cursor: pointer;"
-            data-animation="fade-up">
-            <span class="blog-row__idx">01</span>
-            <div class="blog-row__content">
-              <div class="blog-row__meta">
-                <span class="blog-row__tag">AI Engineering</span>
-                <span class="blog-row__status" style="color: var(--c-accent);">Published</span>
-              </div>
-              <h3 class="blog-row__title">Generative AI as Infrastructure: Lessons from Microsoft × LinkedIn Learning
-              </h3>
-              <p class="blog-row__excerpt">Insights on Copilot, Responsible AI design, and moving from using AI to
-                building with AI.</p>
-            </div>
-            <div class="blog-row__arrow">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M6 14L14 6M14 6H6M14 6V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </article>
-
-          <article class="blog-row" onclick="window.location.href='blog/index.html'" style="cursor: pointer;"
-            data-animation="fade-up">
-            <span class="blog-row__idx">02</span>
-            <div class="blog-row__content">
-              <div class="blog-row__meta">
-                <span class="blog-row__tag">Hackathons &amp; Build</span>
-                <span class="blog-row__status" style="color: var(--c-accent);">Published</span>
-              </div>
-              <h3 class="blog-row__title">Building Qualium AI: Architecting an Agentic Pipeline with Gemini API</h3>
-              <p class="blog-row__excerpt">How we built Qualium AI for smart city issue management and placed Top 15 out
-                of 53 teams at HackAura.</p>
-            </div>
-            <div class="blog-row__arrow">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M6 14L14 6M14 6H6M14 6V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </article>
-
-          <article class="blog-row" onclick="window.location.href='blog/index.html'" style="cursor: pointer;"
-            data-animation="fade-up">
-            <span class="blog-row__idx">03</span>
-            <div class="blog-row__content">
-              <div class="blog-row__meta">
-                <span class="blog-row__tag">Web3 / Blockchain</span>
-                <span class="blog-row__status" style="color: var(--c-accent);">Published</span>
-              </div>
-              <h3 class="blog-row__title">Demystifying Hashgraph Consensus: Earning Hedera HCDA &amp; HCF</h3>
-              <p class="blog-row__excerpt">Insights from earning the Hedera Certified Developer Associate (HCDA) and
-                Foundation (HCF) certifications.</p>
-            </div>
-            <div class="blog-row__arrow">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M6 14L14 6M14 6H6M14 6V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </div>
-          </article>
-
-        </div>
-        <div class="work__cta" style="margin-top: var(--space-lg);" data-animation="fade-up">
-          <a href="blog/index.html" class="btn btn--outline" data-magnetic>
-            <span>Read All Articles &amp; Insights &rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======= INTERACTIVE TERMINAL ======= -->
-    <section class="terminal-section" id="terminal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index" data-animation="fade-up">08</span>
-          <span class="section-label" data-animation="fade-up">Interactive Terminal</span>
-        </div>
-        <h2 class="terminal__headline" data-animation="fade-up">
-          Ask me<br>anything
-        </h2>
-        <div class="terminal" data-animation="fade-up">
-          <div class="terminal__header">
-            <span class="terminal__dot terminal__dot--red"></span>
-            <span class="terminal__dot terminal__dot--yellow"></span>
-            <span class="terminal__dot terminal__dot--green"></span>
-            <span class="terminal__title">abhinav@portfolio ~ %</span>
-          </div>
-          <div class="terminal__body" id="terminal-body">
-            <div class="terminal__line">
-              <span class="terminal__prompt">$</span>
-              <span class="terminal__text">Welcome! Type <strong>help</strong> to see available commands.</span>
-            </div>
-          </div>
-          <div class="terminal__input-row">
-            <span class="terminal__prompt">$</span>
-            <input type="text" class="terminal__input" id="terminal-input" placeholder="Type a command..."
-              autocomplete="off" spellcheck="false">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======= CONTACT ======= -->
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index" data-animation="fade-up">09</span>
-          <span class="section-label" data-animation="fade-up">Get in Touch</span>
-        </div>
-        <h2 class="contact__headline" data-animation="fade-up">
-          Let's build something<br><em>amazing</em> together
-        </h2>
-        <p class="contact__subtext" data-animation="fade-up">
-          Looking for internships, collaborations, or just a chat about<br class="hide-mobile">
-          tech, AI, or cool project ideas &mdash; I'd love to connect.
-        </p>
-
-        <!-- Contact Form (Web3Forms — emails go to abhinavsaimadapati@gmail.com) -->
-        <form class="contact-form" id="contact-form" data-animation="fade-up">
-          <input type="hidden" name="access_key" value="930eb14e-ff85-42fc-a099-831b967330f8">
-          <input type="hidden" name="subject" value="New Portfolio Contact Message">
-          <input type="hidden" name="from_name" value="Portfolio Contact Form">
-          <input type="checkbox" name="botcheck" style="display:none">
-
-          <div class="contact-form__row">
-            <div class="contact-form__field">
-              <label for="cf-name">Name</label>
-              <input type="text" id="cf-name" name="name" placeholder="Your name" required>
-            </div>
-            <div class="contact-form__field">
-              <label for="cf-email">Email</label>
-              <input type="email" id="cf-email" name="email" placeholder="you@email.com" required>
-            </div>
-          </div>
-          <div class="contact-form__field">
-            <label for="cf-message">Message</label>
-            <textarea id="cf-message" name="message" rows="5" placeholder="Tell me about your idea..."
-              required></textarea>
-          </div>
-          <button type="submit" class="btn btn--primary contact-form__submit" data-magnetic>
-            <span>Send Message</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </button>
-          <p class="contact-form__status" id="form-status"></p>
-        </form>
-
-        <div class="contact__divider">
-          <span>or reach out directly</span>
-        </div>
-
-        <div class="contact__cta" data-animation="fade-up">
-          <a href="mailto:hello@abhinavsai.com" class="contact__email" data-magnetic>
-            <span>hello@abhinavsai.com</span>
-          </a>
-        </div>
-        <div class="contact__socials" data-animation="fade-up">
-          <a href="https://github.com/abhinavsai2006" target="_blank" rel="noopener" class="contact__social-link"
-            data-magnetic>GitHub</a>
-          <a href="https://www.linkedin.com/in/madapati-abhinav-sai" target="_blank" rel="noopener"
-            class="contact__social-link" data-magnetic>LinkedIn</a>
-          <a href="https://abhinavsai2006.github.io/AbhinavSai-Portfiolo/" target="_blank" rel="noopener"
-            class="contact__social-link" data-magnetic>Portfolio v1</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ==================== AI CHATBOT ==================== -->
-  <div class="chatbot" id="chatbot">
-    <button class="chatbot__toggle" id="chatbot-toggle" aria-label="Open AI assistant">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
-          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <span class="chatbot__badge">AI</span>
-    </button>
-    <div class="chatbot__window" id="chatbot-window">
-      <div class="chatbot__header">
-        <div>
-          <strong>Abhinav's AI Assistant</strong>
-          <small>Ask me about projects, skills, experience</small>
-        </div>
-        <button class="chatbot__close" id="chatbot-close" aria-label="Close chat">&times;</button>
-      </div>
-      <div class="chatbot__messages" id="chatbot-messages">
-        <div class="chatbot__msg chatbot__msg--bot">Hi! I'm Abhinav's AI assistant. Ask me about his projects, skills,
-          or experience!</div>
-      </div>
-      <div class="chatbot__input-row">
-        <input type="text" class="chatbot__input" id="chatbot-input" placeholder="Ask me anything..."
-          autocomplete="off">
-        <button class="chatbot__send" id="chatbot-send" aria-label="Send message">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-            <path d="M16 2L8 10M16 2L11 16l-3-6-6-3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </button>
-      </div>
+        </section>
+      </main>
     </div>
   </div>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <span class="footer__copy">&copy; 2026 Abhinav Sai Madapati &mdash; All rights reserved</span>
-        <span class="footer__credit">Designed &amp; Built with &#9829; from Amaravati</span>
-        <a href="#hero" class="footer__top" data-magnetic>
-          <span>Back to Top</span>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M7 13V1M7 1L1 7M7 1L13 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </a>
-      </div>
+  <div class="peek" id="peek" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="kp" id="kp" role="dialog" aria-modal="true" aria-label="Search the site">
+    <div class="box">
+      <div class="in"><span class="ms" aria-hidden="true">search</span><input id="kq" type="text" placeholder="Search projects, sections, links" autocomplete="off" aria-controls="kl" aria-autocomplete="list" role="combobox" aria-expanded="true"></div>
+      <ul id="kl" role="listbox"></ul>
+      <div class="hint"><span>&#8593; &#8595; to move</span><span>Enter to open</span><span>Esc to close</span></div>
     </div>
-  </footer>
+  </div>
 
-  <!-- ==================== SCRIPTS ==================== -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
-  <script src="js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollSmoother.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/Flip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/DrawSVGPlugin.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/MotionPathPlugin.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrambleTextPlugin.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/CustomEase.min.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 
 </html>
