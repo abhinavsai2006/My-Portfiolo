@@ -207,13 +207,20 @@
     tt = setTimeout(function () { toast.classList.remove('on'); }, 2000);
   };
 
-  $('#copy').addEventListener('click', function () {
-    var okCopy = function () { say('Email copied'); };
+  var copyEmail = function () {
+    var okCopy = function () { say('Copied ' + EMAIL); };
     try {
       navigator.clipboard.writeText(EMAIL).then(okCopy, function () { say(EMAIL); });
     } catch (x) {
       say(EMAIL);
     }
+  };
+
+  $('#copy').addEventListener('click', copyEmail);
+  $$('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      copyEmail();
+    });
   });
 
   var csv = $('#chipsvg');
@@ -971,15 +978,6 @@
               }
             });
           });
-        });
-      }
-
-      /* Email scramble on hover */
-      if (has('ScrambleTextPlugin')) {
-        var em = $('#mail');
-        var et = em.textContent;
-        em.addEventListener('pointerenter', function () {
-          G.to(em, { duration: 0.8, scrambleText: { text: et, chars: 'abcdefghijklmnopqrstuvwxyz@.', speed: 0.5 }, ease: 'none' });
         });
       }
 
