@@ -7,6 +7,7 @@
   <title>Projects &mdash; Abhinav Sai Madapati</title>
   <meta name="description" content="Open-source repositories, AI/ML models, and full-stack software built by Abhinav Sai Madapati.">
   <link rel="canonical" href="https://abhinavsai.com/projects/">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d7dbe2'/%3E%3Crect x='14' y='14' width='36' height='36' rx='9' fill='%230b57d0'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-weight='700' font-size='17' fill='white'%3EAS%3C/text%3E%3C/svg%3E">
   <script>
     try {
@@ -24,19 +25,22 @@
 </head>
 
 <body>
+  <div class="ring" id="ring" aria-hidden="true"><span id="ringt">View</span></div>
   <a href="#main-content" class="skip">Skip to content</a>
+  <div class="prog" id="prog" aria-hidden="true"></div>
 
   <nav class="nav" id="nav" aria-label="Main">
     <a class="mk" href="../index.html"><i aria-hidden="true"></i><span>Abhinav Sai<span class="sur"> Madapati</span></span></a>
     <ul>
-      <li><a href="../index.html#work">Work</a></li>
-      <li><a href="../index.html#journey">Journey</a></li>
-      <li><a href="../index.html#skills">Skills</a></li>
-      <li><a href="../index.html#awards">Achievements</a></li>
-      <li><a href="../index.html#writing">Writing</a></li>
-      <li><a href="../blog/">Blog</a></li>
-      <li><a href="index.html" aria-current="page">Projects</a></li>
+      <li><a href="../index.html#work" data-sc>Work</a></li>
+      <li><a href="../index.html#journey" data-sc>Journey</a></li>
+      <li><a href="../index.html#skills" data-sc>Skills</a></li>
+      <li><a href="../index.html#awards" data-sc>Achievements</a></li>
+      <li><a href="../index.html#writing" data-sc>Writing</a></li>
+      <li><a href="../blog/" data-sc>Blog</a></li>
+      <li><a href="index.html" aria-current="page" data-sc>Projects</a></li>
     </ul>
+    <button class="kbtn" type="button" id="kopen" aria-label="Search the site"><span class="ms" aria-hidden="true">search</span><kbd>Ctrl K</kbd></button>
     <button class="tbtn" type="button" id="theme" aria-label="Switch to dark mode"><span class="ms" aria-hidden="true">dark_mode</span></button>
     <a class="chipbtn" href="../index.html#contact">Contact</a>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
@@ -51,97 +55,98 @@
     <a href="../index.html#contact">Contact</a>
   </div>
 
-  <main id="main-content">
-    <header class="sub-head">
-      <div class="wrap">
-        <span class="kicker">Open-source catalog</span>
-        <h1>All <span class="it">projects</span></h1>
-        <p>Repositories across computer vision, NLP transformers, and full-stack apps, synced with GitHub using conditional ETag caching.</p>
-        <div class="sub-stats">
-          <div><b id="stat-repos-num">16</b><span>Repositories</span></div>
-          <div><b id="stat-stars-num">0</b><span>Total Stars</span></div>
-          <div><b id="stat-langs-num">4</b><span>Languages</span></div>
-        </div>
-      </div>
-    </header>
-
-    <section class="sub-body" aria-label="Repositories">
-      <div class="wrap">
-        <div class="toolbar">
-          <label for="projects-search-input" class="sr-only">Search repositories</label>
-          <input type="search" id="projects-search-input" placeholder="Search by name, language, or topic...">
-          <div>
-            <label for="projects-sort-select" class="sr-only">Sort repositories</label>
-            <select id="projects-sort-select">
-              <option value="updated">Recently Updated</option>
-              <option value="stars">Most Starred</option>
-              <option value="name">Name (A&ndash;Z)</option>
-            </select>
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <main id="main-content">
+        <header class="sub-head">
+          <div class="wrap">
+            <span class="kicker">Open-source catalog</span>
+            <h1>All <span class="it">projects</span></h1>
+            <p>Repositories across computer vision, NLP transformers, and full-stack apps, synced with GitHub using conditional ETag caching.</p>
+            <div class="sub-stats">
+              <div><b id="stat-repos-num">16</b><span>Repositories</span></div>
+              <div><b id="stat-stars-num">0</b><span>Total Stars</span></div>
+              <div><b id="stat-langs-num">4</b><span>Languages</span></div>
+            </div>
           </div>
-        </div>
+        </header>
 
-        <div class="pills" id="projects-filters" role="group" aria-label="Filter by language">
-          <button type="button" class="pill" data-lang="all" aria-pressed="true">All (16)</button>
-        </div>
-
-        <p class="sub-status" id="projects-status" aria-live="polite">Showing 16 repositories</p>
-
-        <div class="sub-notice" id="projects-notice" role="status" aria-live="polite" hidden>
-          <span id="projects-notice-text"></span>
-          <button type="button" class="pill" id="projects-refresh-btn">Refresh</button>
-        </div>
-
-        <div class="track" id="projects-grid">
-          <article class="card">
-            <div class="bd">
-              <h3>DeepCoalSeg<span>Jul 2026</span></h3>
-              <p>Deep learning model for coal petrography image segmentation and microscopic feature analysis.</p>
-              <div class="card-foot">
-                <ul class="tags"><li>Python</li><li>computer-vision</li></ul>
-                <a class="card-link" href="https://github.com/abhinavsai2006/DeepCoalSeg" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <section class="sub-body" aria-label="Repositories">
+          <div class="wrap">
+            <div class="toolbar">
+              <label for="projects-search-input" class="sr-only">Search repositories</label>
+              <input type="search" id="projects-search-input" placeholder="Search by name, language, or topic...">
+              <div>
+                <label for="projects-sort-select" class="sr-only">Sort repositories</label>
+                <select id="projects-sort-select">
+                  <option value="updated">Recently Updated</option>
+                  <option value="stars">Most Starred</option>
+                  <option value="name">Name (A&ndash;Z)</option>
+                </select>
               </div>
             </div>
-          </article>
-          <article class="card">
-            <div class="bd">
-              <h3>Civic-AI<span>Apr 2026</span></h3>
-              <p>Automated citizen issue sorting using OpenCV and NLP classification to route complaints to city dashboards.</p>
-              <div class="card-foot">
-                <ul class="tags"><li>Python</li><li>fastapi</li></ul>
-                <a class="card-link" href="https://github.com/abhinavsai2006/Civic-AI" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-              </div>
-            </div>
-          </article>
-          <article class="card">
-            <div class="bd">
-              <h3>EduVision-X<span>Mar 2026</span></h3>
-              <p>Simulation environment and presentation tool with AI workflows, coding lab and type-safe REST APIs.</p>
-              <div class="card-foot">
-                <ul class="tags"><li>TypeScript</li><li>nextjs</li></ul>
-                <a class="card-link" href="https://github.com/abhinavsai2006/EduVision-X" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-              </div>
-            </div>
-          </article>
-        </div>
 
-        <footer>
-          <span>&#169; 2026 Madapati Abhinav Sai</span>
-          <div class="f-acts">
-            <a href="../index.html">Home</a>
-            <a href="../blog/">Blog</a>
-            <a href="../assets/Resume.pdf">Resume</a>
-            <a href="mailto:hello@abhinavsai.com">hello@abhinavsai.com</a>
-            <a href="https://github.com/abhinavsai2006" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-          </div>
-          <div class="f-acts">
-            <button type="button" id="theme2">Light mode</button>
-            <button type="button" id="up">Back to top &#8593;</button>
-          </div>
-        </footer>
-      </div>
-    </section>
-  </main>
+            <div class="pills" id="projects-filters" role="group" aria-label="Filter by language">
+              <button type="button" class="pill" data-lang="all" aria-pressed="true">All (16)</button>
+            </div>
 
+            <p class="sub-status" id="projects-status" aria-live="polite">Showing 16 repositories</p>
+
+            <div class="sub-notice" id="projects-notice" role="status" aria-live="polite" hidden>
+              <span id="projects-notice-text"></span>
+              <button type="button" class="pill" id="projects-refresh-btn">Refresh</button>
+            </div>
+
+            <div class="track" id="projects-grid">
+              <article class="card">
+                <div class="bd">
+                  <h3>DeepCoalSeg<span>Jul 2026</span></h3>
+                  <p>Deep learning model for coal petrography image segmentation and microscopic feature analysis.</p>
+                  <div class="card-foot">
+                    <ul class="tags"><li>Python</li><li>computer-vision</li></ul>
+                    <a class="card-link" href="https://github.com/abhinavsai2006/DeepCoalSeg" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <footer>
+              <span>&#169; 2026 Madapati Abhinav Sai</span>
+              <div class="f-acts">
+                <a href="../index.html">Home</a>
+                <a href="../blog/">Blog</a>
+                <a href="../assets/Resume.pdf">Resume</a>
+                <a href="mailto:hello@abhinavsai.com">hello@abhinavsai.com</a>
+                <a href="https://github.com/abhinavsai2006" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+              </div>
+              <div class="f-acts">
+                <button type="button" id="theme2">Dark mode</button>
+                <button type="button" id="up">Back to top &#8593;</button>
+              </div>
+            </footer>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="kp" id="kp" role="dialog" aria-modal="true" aria-label="Search the site">
+    <div class="box">
+      <div class="in"><span class="ms" aria-hidden="true">search</span><input id="kq" type="text" placeholder="Search articles, projects, links" autocomplete="off" aria-controls="kl" aria-autocomplete="list" role="combobox" aria-expanded="true"></div>
+      <ul id="kl" role="listbox"></ul>
+      <div class="hint"><span>&#8593; &#8595; to move</span><span>Enter to open</span><span>Esc to close</span></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollSmoother.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/Flip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/DrawSVGPlugin.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrambleTextPlugin.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/CustomEase.min.js" defer></script>
   <script src="../js/sub.js" defer></script>
   <script src="../js/projects.js" defer></script>
 </body>

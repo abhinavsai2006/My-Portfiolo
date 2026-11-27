@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BLOG.JS — Progressive Filter & Search over Static Article Rows
+   BLOG.JS — Progressive Filter & Search with GSAP Flip integration
    ========================================================================== */
 (function () {
   'use strict';
@@ -16,7 +16,7 @@
     var currentCategory = 'all';
     var searchQuery = '';
 
-    function applyFilter() {
+    function updateDom() {
       var q = searchQuery.toLowerCase().trim();
       var count = 0;
 
@@ -37,10 +37,18 @@
       if (statusEl) statusEl.textContent = 'Showing ' + count + ' of ' + rows.length + ' articles';
     }
 
+    function applyFilter(animate) {
+      if (animate && window.__subUI && window.__subUI.onFilter) {
+        window.__subUI.onFilter('#blog-rows .rw', updateDom);
+      } else {
+        updateDom();
+      }
+    }
+
     if (searchInput) {
       searchInput.addEventListener('input', function (e) {
         searchQuery = e.target.value;
-        applyFilter();
+        applyFilter(false);
       });
     }
 
@@ -52,12 +60,12 @@
           });
           btn.setAttribute('aria-pressed', 'true');
           currentCategory = (btn.getAttribute('data-category') || 'all').toLowerCase();
-          applyFilter();
+          applyFilter(true);
         });
       });
     }
 
-    applyFilter();
+    applyFilter(false);
   }
 
   if (document.readyState === 'loading') {

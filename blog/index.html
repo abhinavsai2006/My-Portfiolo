@@ -7,6 +7,7 @@
   <title>Writing &mdash; Abhinav Sai Madapati</title>
   <meta name="description" content="Technical notes, hackathon breakdowns, and reflections on Generative AI and Hedera Hashgraph by Abhinav Sai Madapati.">
   <link rel="canonical" href="https://abhinavsai.com/blog/">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d7dbe2'/%3E%3Crect x='14' y='14' width='36' height='36' rx='9' fill='%230b57d0'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-weight='700' font-size='17' fill='white'%3EAS%3C/text%3E%3C/svg%3E">
   <script>
     try {
@@ -24,19 +25,22 @@
 </head>
 
 <body>
+  <div class="ring" id="ring" aria-hidden="true"><span id="ringt">View</span></div>
   <a href="#main-content" class="skip">Skip to content</a>
+  <div class="prog" id="prog" aria-hidden="true"></div>
 
   <nav class="nav" id="nav" aria-label="Main">
     <a class="mk" href="../index.html"><i aria-hidden="true"></i><span>Abhinav Sai<span class="sur"> Madapati</span></span></a>
     <ul>
-      <li><a href="../index.html#work">Work</a></li>
-      <li><a href="../index.html#journey">Journey</a></li>
-      <li><a href="../index.html#skills">Skills</a></li>
-      <li><a href="../index.html#awards">Achievements</a></li>
-      <li><a href="../index.html#writing">Writing</a></li>
-      <li><a href="index.html" aria-current="page">Blog</a></li>
-      <li><a href="../projects/">Projects</a></li>
+      <li><a href="../index.html#work" data-sc>Work</a></li>
+      <li><a href="../index.html#journey" data-sc>Journey</a></li>
+      <li><a href="../index.html#skills" data-sc>Skills</a></li>
+      <li><a href="../index.html#awards" data-sc>Achievements</a></li>
+      <li><a href="../index.html#writing" data-sc>Writing</a></li>
+      <li><a href="index.html" aria-current="page" data-sc>Blog</a></li>
+      <li><a href="../projects/" data-sc>Projects</a></li>
     </ul>
+    <button class="kbtn" type="button" id="kopen" aria-label="Search the site"><span class="ms" aria-hidden="true">search</span><kbd>Ctrl K</kbd></button>
     <button class="tbtn" type="button" id="theme" aria-label="Switch to dark mode"><span class="ms" aria-hidden="true">dark_mode</span></button>
     <a class="chipbtn" href="../index.html#contact">Contact</a>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
@@ -51,70 +55,91 @@
     <a href="../index.html#contact">Contact</a>
   </div>
 
-  <main id="main-content">
-    <header class="sub-head">
-      <div class="wrap">
-        <span class="kicker">Technical notes &amp; writing</span>
-        <h1>Thoughts &amp; <span class="it">learnings</span></h1>
-        <p>Architecture notes, hackathon post-mortems, and engineering takeaways from building AI pipelines and distributed ledgers.</p>
-      </div>
-    </header>
-
-    <section class="sub-body" aria-label="Articles">
-      <div class="wrap">
-        <div class="toolbar">
-          <label for="blog-search-input" class="sr-only">Search articles</label>
-          <input type="search" id="blog-search-input" placeholder="Search articles or tags...">
-        </div>
-
-        <div class="pills" id="blog-filters" role="group" aria-label="Filter by topic">
-          <button type="button" class="pill" data-category="all" aria-pressed="true">All</button>
-          <button type="button" class="pill" data-category="ai engineering" aria-pressed="false">AI Engineering</button>
-          <button type="button" class="pill" data-category="hackathons & build" aria-pressed="false">Hackathons</button>
-          <button type="button" class="pill" data-category="web3 / blockchain" aria-pressed="false">Web3 / Blockchain</button>
-        </div>
-
-        <p class="sub-status" id="blog-status" aria-live="polite">Showing 3 of 3 articles</p>
-
-        <div class="rows" id="blog-rows">
-          <a class="rw" href="generative-ai-infrastructure.html" data-category="ai engineering" data-tags="GenerativeAI MicrosoftCopilot ResponsibleAI">
-            <h3>Generative AI as Infrastructure: Lessons from Microsoft &times; LinkedIn Learning</h3>
-            <span>AI Engineering &middot; Jul 2026</span>
-            <span class="ar" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span>
-          </a>
-
-          <a class="rw" href="hedera-hashgraph-hcda-hcf.html" data-category="web3 / blockchain" data-tags="Hedera HCDA HCF Hashgraph Web3">
-            <h3>Demystifying Hashgraph Consensus: Earning Hedera HCDA &amp; HCF</h3>
-            <span>Web3 / Blockchain &middot; Jun 2026</span>
-            <span class="ar" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span>
-          </a>
-
-          <a class="rw" href="google-build-with-ai-bootcamp.html" data-category="hackathons & build" data-tags="GoogleForDevelopers BuildWithAI Hack2Skill PromptEngineering">
-            <h3>Hands-On Insights from the Google for Developers Build with AI Bootcamp</h3>
-            <span>Hackathons &middot; Jun 2026</span>
-            <span class="ar" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span>
-          </a>
-        </div>
-
-        <p id="blog-empty" style="padding:36px 0;color:var(--mute);" hidden>No articles match your filter.</p>
-
-        <footer>
-          <span>&#169; 2026 Madapati Abhinav Sai</span>
-          <div class="f-acts">
-            <a href="../index.html">Home</a>
-            <a href="../projects/">Projects</a>
-            <a href="../assets/Resume.pdf">Resume</a>
-            <a href="mailto:hello@abhinavsai.com">hello@abhinavsai.com</a>
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <main id="main-content">
+        <header class="sub-head">
+          <div class="wrap">
+            <span class="kicker">Technical notes &amp; writing</span>
+            <h1>Thoughts &amp; <span class="it">learnings</span></h1>
+            <p>Architecture notes, hackathon post-mortems, and engineering takeaways from building AI pipelines and distributed ledgers.</p>
           </div>
-          <div class="f-acts">
-            <button type="button" id="theme2">Light mode</button>
-            <button type="button" id="up">Back to top &#8593;</button>
-          </div>
-        </footer>
-      </div>
-    </section>
-  </main>
+        </header>
 
+        <section class="sub-body" aria-label="Articles">
+          <div class="wrap">
+            <div class="toolbar">
+              <label for="blog-search-input" class="sr-only">Search articles</label>
+              <input type="search" id="blog-search-input" placeholder="Search articles or tags...">
+            </div>
+
+            <div class="pills" id="blog-filters" role="group" aria-label="Filter by topic">
+              <button type="button" class="pill" data-category="all" aria-pressed="true">All</button>
+              <button type="button" class="pill" data-category="ai engineering" aria-pressed="false">AI Engineering</button>
+              <button type="button" class="pill" data-category="hackathons & build" aria-pressed="false">Hackathons</button>
+              <button type="button" class="pill" data-category="web3 / blockchain" aria-pressed="false">Web3 / Blockchain</button>
+            </div>
+
+            <p class="sub-status" id="blog-status" aria-live="polite">Showing 3 of 3 articles</p>
+
+            <div class="rows" id="blog-rows">
+              <a class="rw" data-v="path" href="generative-ai-infrastructure.html" data-category="ai engineering" data-tags="GenerativeAI MicrosoftCopilot ResponsibleAI">
+                <h3>Generative AI as Infrastructure: Lessons from Microsoft &times; LinkedIn Learning</h3>
+                <span>AI Engineering &middot; Jul 2026</span>
+                <span class="ar" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span>
+              </a>
+
+              <a class="rw" data-v="code" href="hedera-hashgraph-hcda-hcf.html" data-category="web3 / blockchain" data-tags="Hedera HCDA HCF Hashgraph Web3">
+                <h3>Demystifying Hashgraph Consensus: Earning Hedera HCDA &amp; HCF</h3>
+                <span>Web3 / Blockchain &middot; Jun 2026</span>
+                <span class="ar" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span>
+              </a>
+
+              <a class="rw" data-v="agent" href="google-build-with-ai-bootcamp.html" data-category="hackathons & build" data-tags="GoogleForDevelopers BuildWithAI Hack2Skill PromptEngineering">
+                <h3>Hands-On Insights from the Google for Developers Build with AI Bootcamp</h3>
+                <span>Hackathons &middot; Jun 2026</span>
+                <span class="ar" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span>
+              </a>
+            </div>
+
+            <p id="blog-empty" style="padding:36px 0;color:var(--mute);" hidden>No articles match your filter.</p>
+
+            <footer>
+              <span>&#169; 2026 Madapati Abhinav Sai</span>
+              <div class="f-acts">
+                <a href="../index.html">Home</a>
+                <a href="../projects/">Projects</a>
+                <a href="../assets/Resume.pdf">Resume</a>
+                <a href="mailto:hello@abhinavsai.com">hello@abhinavsai.com</a>
+              </div>
+              <div class="f-acts">
+                <button type="button" id="theme2">Dark mode</button>
+                <button type="button" id="up">Back to top &#8593;</button>
+              </div>
+            </footer>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="peek" id="peek" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="kp" id="kp" role="dialog" aria-modal="true" aria-label="Search the site">
+    <div class="box">
+      <div class="in"><span class="ms" aria-hidden="true">search</span><input id="kq" type="text" placeholder="Search articles, projects, links" autocomplete="off" aria-controls="kl" aria-autocomplete="list" role="combobox" aria-expanded="true"></div>
+      <ul id="kl" role="listbox"></ul>
+      <div class="hint"><span>&#8593; &#8595; to move</span><span>Enter to open</span><span>Esc to close</span></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollSmoother.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/Flip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrambleTextPlugin.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/CustomEase.min.js" defer></script>
   <script src="../js/sub.js" defer></script>
   <script src="../js/blog.js" defer></script>
 </body>

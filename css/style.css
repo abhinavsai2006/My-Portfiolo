@@ -2326,6 +2326,12 @@ html.ld .pre {
   border-bottom: 1px solid var(--line);
 }
 
+.sub-head .ln-mask,
+.art-head .ln-mask {
+  padding: 0.04em 0.06em 0.14em;
+  margin: -0.04em -0.06em -0.14em;
+}
+
 .sub-head .kicker {
   display: block;
   font-size: 14px;
@@ -2400,6 +2406,13 @@ html.ld .pre {
   min-width: min(100%, 340px);
 }
 
+.toolbar input[type="search"]:focus,
+.toolbar select:focus {
+  outline: 0;
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 18%, transparent);
+}
+
 .pills {
   display: flex;
   flex-wrap: wrap;
@@ -2408,6 +2421,8 @@ html.ld .pre {
 }
 
 .pill {
+  position: relative;
+  overflow: hidden;
   min-height: 40px;
   padding: 6px 16px;
   border: 1px solid var(--line);
@@ -2418,12 +2433,13 @@ html.ld .pre {
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pill:hover {
   border-color: var(--ink);
   color: var(--ink);
+  transform: translateY(-2px);
 }
 
 .pill[aria-pressed="true"] {
