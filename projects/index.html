@@ -11,11 +11,7 @@
   <script>
     try {
       var th = localStorage.getItem('as-theme');
-      if (th === 'dark' || th === 'light') {
-        document.documentElement.dataset.theme = th;
-      } else {
-        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
+      document.documentElement.dataset.theme = th === 'dark' ? 'dark' : 'light';
     } catch (e) {
       document.documentElement.dataset.theme = 'light';
     }
@@ -62,9 +58,9 @@
         <h1>All <span class="it">projects</span></h1>
         <p>Repositories across computer vision, NLP transformers, and full-stack apps, synced with GitHub using conditional ETag caching.</p>
         <div class="sub-stats">
-          <div><b id="stat-repos-num">17</b><span>Repositories</span></div>
+          <div><b id="stat-repos-num">16</b><span>Repositories</span></div>
           <div><b id="stat-stars-num">0</b><span>Total Stars</span></div>
-          <div><b id="stat-langs-num">5</b><span>Languages</span></div>
+          <div><b id="stat-langs-num">4</b><span>Languages</span></div>
         </div>
       </div>
     </header>
@@ -85,10 +81,10 @@
         </div>
 
         <div class="pills" id="projects-filters" role="group" aria-label="Filter by language">
-          <button type="button" class="pill" data-lang="all" aria-pressed="true">All (17)</button>
+          <button type="button" class="pill" data-lang="all" aria-pressed="true">All (16)</button>
         </div>
 
-        <p class="sub-status" id="projects-status" aria-live="polite">Showing 17 repositories</p>
+        <p class="sub-status" id="projects-status" aria-live="polite">Showing 16 repositories</p>
 
         <div class="sub-notice" id="projects-notice" role="status" aria-live="polite" hidden>
           <span id="projects-notice-text"></span>

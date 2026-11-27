@@ -19,7 +19,6 @@
     { name: 'fitpulse', description: 'Fitness tracking and health analytics application with activity monitoring dashboards.', html_url: 'https://github.com/abhinavsai2006/fitpulse', stargazers_count: 0, language: 'JavaScript', updated_at: '2026-04-14T18:27:39Z', topics: ['health', 'javascript', 'web-app'], fork: false, archived: false },
     { name: 'Civic-AI', description: 'Automated citizen issue sorting using OpenCV and NLP classification to route complaints to city dashboards.', html_url: 'https://github.com/abhinavsai2006/Civic-AI', stargazers_count: 0, language: 'Python', updated_at: '2026-04-09T06:23:18Z', topics: ['civic-tech', 'fastapi', 'opencv'], fork: false, archived: false },
     { name: 'LaundryHub', description: 'Real-time QR order tracking SaaS built with Firebase and role-based portal flows.', html_url: 'https://github.com/abhinavsai2006/LaundryHub', stargazers_count: 0, language: 'TypeScript', updated_at: '2026-03-22T15:14:36Z', topics: ['typescript', 'firebase', 'saas'], fork: false, archived: false },
-    { name: 'Quallium-Ai', description: 'AI document synthesis and municipal triage agent built with Gemini API.', html_url: 'https://github.com/abhinavsai2006/Quallium-Ai', stargazers_count: 0, language: 'CSS', updated_at: '2026-03-06T18:40:14Z', topics: ['ai', 'nlp', 'gemini-api'], fork: false, archived: false },
     { name: 'EduVision-X', description: 'Simulation environment and presentation tool with AI workflows, coding lab and type-safe REST APIs.', html_url: 'https://github.com/abhinavsai2006/EduVision-X', stargazers_count: 0, language: 'TypeScript', updated_at: '2026-03-05T15:49:00Z', topics: ['education', 'nextjs', 'typescript'], fork: false, archived: false },
     { name: 'Code-vision', description: 'Code analysis, visual AST exploration, and automated refactoring recommendations.', html_url: 'https://github.com/abhinavsai2006/Code-vision', stargazers_count: 0, language: 'JavaScript', updated_at: '2026-03-05T16:15:17Z', topics: ['developer-tools', 'javascript', 'ai'], fork: false, archived: false },
     { name: 'Sentiment-Analysis', description: 'Hybrid multi-domain sentiment analysis framework using ML, deep learning and Transformers.', html_url: 'https://github.com/abhinavsai2006/Sentiment-Analysis', stargazers_count: 0, language: 'Python', updated_at: '2026-02-20T16:08:53Z', topics: ['python', 'nlp', 'transformers'], fork: false, archived: false },
@@ -230,7 +229,7 @@
       if (!res.ok) throw new Error('Status ' + res.status);
 
       var raw = await res.json();
-      var repos = raw.filter(function (r) { return !r.fork && !r.archived; });
+      var repos = raw.filter(function (r) { return !r.fork && !r.archived && !/quall?ium/i.test(r.name); });
       writeCache({ timestamp: now, etag: res.headers.get('ETag') || null, data: repos });
       if (noticeEl) noticeEl.hidden = true;
       renderAll(repos);

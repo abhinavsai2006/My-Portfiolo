@@ -48,7 +48,7 @@
   ];
 
   var awards = [
-    { p: 'Hackathon', h: 'HackAura finalist', d: 'Built Qualium AI at VITaura\'25.', big: 1 },
+    { p: 'Hackathon', h: 'HackAura finalist', d: 'Top 15 of 53 teams at VITaura\'25.', big: 1 },
     { p: '1st place', h: 'Git and GitHub Open Source Challenge', d: 'Top contributor at GDG On Campus VIT-AP, 30 pull requests.', wide: 1 },
     { p: 'Selected', h: 'GDG AI/ML and Data Analytics team', d: '2025 to 2026.' },
     { p: 'Round 2', h: 'GDG TechSprint \'25', d: 'Qualified with LaundryHub.' },
@@ -89,9 +89,9 @@
       v: 'bars'
     },
     {
-      t: 'Building Qualium AI: architecting an agentic pipeline with Gemini API',
+      t: 'Hands-On Insights from the Google for Developers Build with AI Bootcamp',
       k: 'Hackathons and builds',
-      href: 'blog/building-qualium-ai.html',
+      href: 'blog/google-build-with-ai-bootcamp.html',
       ext: false,
       v: 'agent'
     },
@@ -273,10 +273,10 @@
     });
   } catch (x) {}
 
-  /* Theme (shared across home, blog, and projects via localStorage as-theme) */
+  /* Theme (defaults to light on initial open; user choice persisted in localStorage as-theme) */
   var root = document.documentElement;
   var isDark = function () {
-    return root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    return root.dataset.theme === 'dark';
   };
   var syncTheme = function () {
     var d = isDark();
@@ -299,7 +299,6 @@
   $('#theme').addEventListener('click', flipTheme);
   $('#theme2').addEventListener('click', flipTheme);
   syncTheme();
-  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme); } catch (x) {}
 
   /* Contact form: opens a pre-filled email to hello@abhinavsai.com */
   $('#cform').addEventListener('submit', function (e) {

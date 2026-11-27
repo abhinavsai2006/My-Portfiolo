@@ -39,7 +39,7 @@
   }
 
   var isDark = function () {
-    return root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    return root.dataset.theme === 'dark';
   };
   var syncTheme = function () {
     var d = isDark();
@@ -68,7 +68,6 @@
   if (tb) tb.addEventListener('click', flipTheme);
   if (t2) t2.addEventListener('click', flipTheme);
   syncTheme();
-  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme); } catch (e) {}
 
   var up = $('#up');
   if (up) {

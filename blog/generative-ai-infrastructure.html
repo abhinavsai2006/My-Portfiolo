@@ -11,11 +11,7 @@
   <script>
     try {
       var th = localStorage.getItem('as-theme');
-      if (th === 'dark' || th === 'light') {
-        document.documentElement.dataset.theme = th;
-      } else {
-        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
+      document.documentElement.dataset.theme = th === 'dark' ? 'dark' : 'light';
     } catch (e) {
       document.documentElement.dataset.theme = 'light';
     }
@@ -109,7 +105,7 @@
 
       <nav class="art-nav" aria-label="Article navigation">
         <a href="index.html" class="btn">All articles</a>
-        <a href="building-qualium-ai.html" class="btn fill">Next: Building Qualium AI &rarr;</a>
+        <a href="hedera-hashgraph-hcda-hcf.html" class="btn fill">Next: Hedera HCDA &amp; HCF &rarr;</a>
       </nav>
     </div>
   </main>

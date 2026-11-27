@@ -12,17 +12,12 @@
   <meta property="og:title" content="Abhinav Sai Madapati, AI and ML developer">
   <meta property="og:description" content="Agents on the Gemini API, full-stack apps and open source work from VIT-AP.">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d7dbe2'/%3E%3Crect x='14' y='14' width='36' height='36' rx='9' fill='%230b57d0'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-weight='700' font-size='17' fill='white'%3EAS%3C/text%3E%3C/svg%3E">
   <script>
     try {
       var th = localStorage.getItem('as-theme');
-      if (th === 'dark' || th === 'light') {
-        document.documentElement.dataset.theme = th;
-      } else {
-        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
+      document.documentElement.dataset.theme = th === 'dark' ? 'dark' : 'light';
     } catch (e) {
       document.documentElement.dataset.theme = 'light';
     }
@@ -242,7 +237,7 @@
             <h2 class="big bld" aria-label="Builder"><span class="fillt">BUILDER</span><span class="ol" aria-hidden="true">BUILDER</span></h2>
             <div class="row">
               <p>Keeping systems running cleanly long after the hackathon demo ends.</p>
-              <div class="meta">Top Contributor #1 (30 PRs) in the GDGoC VIT-AP Open Source Challenge, Top 15 of 53 teams at HackAura VITaura'25 building Qualium AI, and 2nd Place in ElectroQuest.<br><a href="#writing" data-go>Read engineering notes &amp; write-ups</a></div>
+              <div class="meta">Top Contributor #1 (30 PRs) in the GDGoC VIT-AP Open Source Challenge, Top 15 of 53 teams at HackAura VITaura'25, and 2nd Place in ElectroQuest.<br><a href="#writing" data-go>Read engineering notes &amp; write-ups</a></div>
             </div>
           </div>
         </section>
