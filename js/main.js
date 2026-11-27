@@ -300,18 +300,39 @@
   $('#theme2').addEventListener('click', flipTheme);
   syncTheme();
 
-  /* Contact form: opens a pre-filled email to hello@abhinavsai.com */
-  $('#cform').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var n = $('#fn').value.trim(), m = $('#fe').value.trim(), t = $('#fm').value.trim(), er = $('#ferr');
-    if (!n || !t || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) {
-      er.textContent = !n ? 'Add your name.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) ? 'That email address looks incomplete.' : 'Write a short message first.';
-      return;
-    }
-    er.textContent = '';
-    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Hello from ' + n) + '&body=' + encodeURIComponent(t + '\n\n' + n + ' (' + m + ')');
-    say('Opening your email app');
-  });
+  /* Contact form: submits via Web3Forms with validation and fallback */
+  var cform = $('#cform');
+  if (cform) {
+    cform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var n = $('#fn').value.trim(), m = $('#fe').value.trim(), t = $('#fm').value.trim(), er = $('#ferr');
+      if (!n || !t || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) {
+        er.textContent = !n ? 'Add your name.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) ? 'That email address looks incomplete.' : 'Write a short message first.';
+        return;
+      }
+      var btn = cform.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      er.textContent = 'Sending...';
+
+      fetch(cform.action, { method: 'POST', body: new FormData(cform) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d.success) {
+            er.textContent = 'Message sent — thank you.';
+            say('Message sent');
+            cform.reset();
+          } else {
+            er.textContent = d.message || 'Unable to send right now. Please email ' + EMAIL + '.';
+          }
+        })
+        .catch(function () {
+          er.textContent = 'Network error — please email ' + EMAIL + '.';
+        })
+        .finally(function () {
+          if (btn) btn.disabled = false;
+        });
+    });
+  }
 
   $$('.lc a').forEach(function (a) {
     a.addEventListener('pointermove', function (e) {

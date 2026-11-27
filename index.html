@@ -293,7 +293,11 @@
                   <button class="mag" type="button" id="copy">Copy<br>email</button>
                   <div><small>Direct inbox</small><a href="mailto:hello@abhinavsai.com" id="mail">hello@abhinavsai.com</a></div>
                 </div>
-                <form class="form" id="cform" novalidate>
+                <form class="form" id="cform" action="https://api.web3forms.com/submit" method="POST" novalidate>
+                  <input type="hidden" name="access_key" value="930eb14e-ff85-42fc-a099-831b967330f8">
+                  <input type="hidden" name="subject" value="New Portfolio Message">
+                  <input type="hidden" name="from_name" value="Abhinav Sai Portfolio">
+                  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
                   <div class="two">
                     <div class="f"><label for="fn">Name</label><input id="fn" name="name" autocomplete="name" placeholder="Your name" required></div>
                     <div class="f"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" placeholder="you@email.com" required></div>
